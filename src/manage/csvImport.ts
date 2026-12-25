@@ -140,7 +140,7 @@ export function buildImportPlan(
     const phone = idx.phone !== undefined ? normalizePhone(String(row[idx.phone] ?? '')) : null
     const group = idx.group_label !== undefined ? String(row[idx.group_label] ?? '').trim() || null : null
     const status = idx.status !== undefined ? mapStatus(row[idx.status]) : 'pending'
-    const message = idx.message !== undefined ? String(row[idx.message] ?? '').trim().slice(0, 500) || null : null
+    const message = idx.message !== undefined ? String(row[idx.message] ?? '').trim().slice(0, 1000) || null : null
 
     const ex = byName.get(norm(name))
     if (!ex) {

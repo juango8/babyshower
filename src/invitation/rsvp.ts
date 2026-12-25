@@ -43,12 +43,19 @@ function choose(value: boolean | null) {
   $('rsvp-error').hidden = true
 }
 
+/** El cuadro crece con el texto. Oculto mide 0: hay que llamarla con el formulario visible. */
+function growMessage() {
+  text.style.height = 'auto'
+  text.style.height = `${text.scrollHeight + text.offsetHeight - text.clientHeight}px`
+}
+
 function showForm() {
   if (!guest) return
   $('rsvp-nombre').textContent = guest.fullName
   text.value = guest.message ?? ''
   choose(guest.status === 'pending' ? null : guest.status === 'accepted')
   show('form')
+  growMessage()
 }
 
 function showSummary(title: string) {
@@ -81,6 +88,8 @@ async function load() {
 
 yes.addEventListener('click', () => choose(true))
 no.addEventListener('click', () => choose(false))
+text.addEventListener('input', growMessage)
+addEventListener('resize', () => form.hidden || growMessage())
 $('rsvp-cambiar').addEventListener('click', showForm)
 for (const id of ['rsvp-reintentar', 'lugar-reintentar'])
   $(id).addEventListener('click', () => {

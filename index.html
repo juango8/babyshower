@@ -38,8 +38,6 @@
   /* --e = ancho de la nube. Todo lo de la escena es proporcional a ella. */
   #intro{--e:min(84vw,340px)}
   #intro{position:relative;min-height:var(--alto);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 18px 30px;text-align:center}
-  /* Despeja los corazones del fondo detrás de los textos sueltos. */
-  .limpio{align-self:stretch;margin:0 -18px;background:var(--crema);box-shadow:0 0 12px 8px var(--crema),0 -30px 0 8px var(--crema)}
   #para{font-size:17px;font-weight:700;color:var(--salvia-osc);min-height:26px;margin-bottom:8px}
   #intro h1{margin:8px 0 4px}
   #intro h1 .sans-t{display:block;font-size:34px}
@@ -139,7 +137,7 @@
   .rsvp-op button{font:800 16px var(--sans);color:var(--cafe);background:var(--crema);border:2px solid var(--arena-cl);border-radius:18px;padding:16px 8px;cursor:pointer}
   .rsvp-op button[aria-pressed=true]{background:var(--salvia-osc);border-color:var(--salvia-osc);color:#fff}
   .rsvp label{display:block;text-align:left;font-size:15px;font-weight:700;margin-bottom:6px}
-  .rsvp textarea{width:100%;font:600 16px var(--sans);color:var(--cafe);background:var(--crema);border:2px solid var(--arena-cl);border-radius:18px;padding:12px 14px;resize:none;margin-bottom:16px}
+  .rsvp textarea{width:100%;font:600 16px/1.4 var(--sans);color:var(--cafe);background:var(--crema);border:2px solid var(--arena-cl);border-radius:18px;padding:12px 14px;resize:none;overflow:hidden;margin-bottom:16px}
   .rsvp textarea::placeholder{color:var(--arena-osc);opacity:1}
   .rsvp :is(button,textarea,a):focus-visible{outline:3px solid var(--salvia-osc);outline-offset:2px}
   .rsvp button.btn{cursor:pointer}
@@ -150,8 +148,7 @@
 
   footer{text-align:center;padding:20px 0 50px}
   footer img{width:46%;max-width:200px;margin:0 auto}
-  footer .limpio{margin-top:26px;box-shadow:0 0 12px 8px var(--crema)}
-  footer .script{font-size:46px}
+  footer .script{font-size:46px;margin-top:18px}
   footer .firma{margin-top:10px;font-weight:800;font-size:16px;letter-spacing:.02em;color:var(--arena-osc)}
 
   @media (prefers-reduced-motion:reduce){#seguir svg,.nube.listo .premio,.nube.listo ~ .abajo{animation:none}#capa{transition:none}html{scroll-behavior:auto}}
@@ -173,11 +170,9 @@
 
 <!-- ===== 1. RASPA Y DESCUBRE ===== -->
 <header id="intro">
-  <div class="limpio">
-    <p id="para"></p>
-    <p class="eti">Juango y Mafer</p>
-    <h1><span class="sans-t">Tenemos una</span><span class="script">noticia</span></h1>
-  </div>
+  <p id="para"></p>
+  <p class="eti">Juango y Mafer</p>
+  <h1><span class="sans-t">Tenemos una</span><span class="script">noticia</span></h1>
 
   <div class="escena">
     <img class="lt izq" src="/img/asomado.webp" alt="">
@@ -276,7 +271,7 @@
           <button type="button" id="rsvp-no" aria-pressed="false">No podré ir</button>
         </div>
         <label for="rsvp-mensaje">Un mensaje para los papás (opcional)</label>
-        <textarea id="rsvp-mensaje" rows="3" maxlength="500" placeholder="Escribe unas palabras bonitas"></textarea>
+        <textarea id="rsvp-mensaje" rows="3" maxlength="1000" placeholder="Escribe unas palabras bonitas"></textarea>
         <button type="submit" class="btn grande" id="rsvp-enviar" disabled>Enviar respuesta</button>
         <div id="rsvp-error" class="rsvp-error" role="alert" hidden>
           <p>No pudimos guardar tu respuesta. Inténtalo de nuevo o avísanos por WhatsApp.</p>
@@ -304,10 +299,8 @@
 
   <footer>
     <img loading="lazy" width="529" height="640" src="/img/bebe-ramita.webp" alt="León bebé sonriendo">
-    <div class="limpio">
-      <p class="script">¡Te esperamos!</p>
-      <p class="firma">Juango y Mafer</p>
-    </div>
+    <p class="script">¡Te esperamos!</p>
+    <p class="firma">Juango y Mafer</p>
   </footer>
 </main>
 
