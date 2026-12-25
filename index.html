@@ -24,7 +24,6 @@
   body{font-family:var(--sans);color:var(--cafe);background-color:var(--crema);line-height:1.5;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg opacity='.55'%3E%3Cpath d='M40 52c-6-5-12-9-12-15a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 6-6 10-12 15z' fill='%23B7C4AC'/%3E%3Cpath d='M190 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%23D9C9B0'/%3E%3Cpath d='M150 170c-5-4-10-7-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 5-5 8-10 12z' fill='%23D9C9B0'/%3E%3Cpath d='M60 180l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z' fill='%23B7C4AC'/%3E%3Ccircle cx='110' cy='100' r='3' fill='%23D9C9B0'/%3E%3Ccircle cx='215' cy='120' r='2.5' fill='%23B7C4AC'/%3E%3Ccircle cx='20' cy='120' r='2' fill='%23D9C9B0'/%3E%3C/g%3E%3C/svg%3E")}
-  body::before{content:"";position:fixed;inset:10px;border:2px dashed var(--arena);border-radius:26px;pointer-events:none;z-index:40;opacity:.7}
   img{max-width:100%;display:block;-webkit-user-drag:none;user-select:none}
   svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
@@ -37,7 +36,8 @@
   /* ===== INTRO ===== */
   /* --e = ancho de la nube. Todo lo de la escena es proporcional a ella. */
   #intro{--e:min(84vw,340px)}
-  #intro{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 18px 30px;text-align:center}
+  #intro::before{content:"";position:absolute;inset:10px;border:2px dashed var(--arena);border-radius:26px;pointer-events:none;opacity:.7}
+  #intro{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 18px 30px;text-align:center}
   #para{font-size:17px;font-weight:700;color:var(--salvia-osc);min-height:26px;margin-bottom:4px}
   #intro h1{margin:8px 0 4px}
   #intro h1 .sans-t{display:block;font-size:34px}
