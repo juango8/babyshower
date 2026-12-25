@@ -16,8 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --crema:#FBF6EC; --papel:#FFFDF8; --salvia:#8A9A7E; --salvia-osc:#6E7F63; --salvia-cl:#DCE3D3;
-    --arena:#C9B49A; --arena-cl:#E9DFCF; --cafe:#6B5444;
+    --crema:#FBF6EC; --papel:#FFFDF8; --salvia:#748568; --salvia-osc:#5F7055; --salvia-cl:#DCE3D3;
+    --arena:#C9B49A; --arena-osc:#836A4E; --arena-cl:#E9DFCF; --cafe:#6B5444;
     --sans:'Nunito',system-ui,sans-serif; --script:'Dancing Script',cursive;
     --alto:100vh; /* iOS anterior a 15.4 no conoce svh */
   }
@@ -30,22 +30,20 @@
   img{max-width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:none}
   svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-  .sans-t{font-family:var(--sans);font-weight:900;color:var(--salvia);letter-spacing:-.01em;line-height:1}
-  .script{font-family:var(--script);font-weight:700;color:var(--salvia);line-height:1;
-    text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,0 3px 0 #fff,3px 0 0 #fff,0 -3px 0 #fff,-3px 0 0 #fff}
-  .eti{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:var(--arena)}
-  .eti::before,.eti::after{content:"";width:26px;height:2px;border-radius:2px;background:var(--arena);opacity:.8}
+  .sans-t{font-family:var(--sans);font-weight:900;color:var(--salvia);letter-spacing:-.01em;line-height:1.1}
+  .script{font-family:var(--script);font-weight:700;color:var(--salvia);line-height:1}
+  .eti{font-size:16px;font-weight:800;letter-spacing:.02em;color:var(--arena-osc)}
 
   /* ===== INTRO ===== */
   /* --e = ancho de la nube. Todo lo de la escena es proporcional a ella. */
   #intro{--e:min(84vw,340px)}
-  #intro::before{content:"";position:absolute;inset:10px;border:2px dashed var(--arena);border-radius:26px;pointer-events:none;opacity:.7}
   #intro{position:relative;min-height:var(--alto);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 18px 30px;text-align:center}
-  #para{font-size:17px;font-weight:700;color:var(--salvia-osc);min-height:26px;margin-bottom:4px}
+  /* Despeja los corazones del fondo detrás de los textos sueltos. */
+  .limpio{align-self:stretch;margin:0 -18px;background:var(--crema);box-shadow:0 0 12px 8px var(--crema),0 -30px 0 8px var(--crema)}
+  #para{font-size:17px;font-weight:700;color:var(--salvia-osc);min-height:26px;margin-bottom:8px}
   #intro h1{margin:8px 0 4px}
   #intro h1 .sans-t{display:block;font-size:34px}
   #intro h1 .script{display:block;font-size:64px;margin-top:-4px}
-  #hint{font-size:15px;font-weight:700;color:var(--cafe);opacity:.75;transition:opacity .4s}
 
   .escena{position:relative;width:var(--e);margin-top:calc(var(--e)*.27)}
   .escena .lt{position:absolute;width:44%;top:calc(var(--e)*-.24);z-index:0}
@@ -54,13 +52,14 @@
   .nube{position:relative;z-index:1;aspect-ratio:1/1.02;touch-action:pan-y} /* de lado se raspa, hacia arriba o abajo se desliza la página */
   .nube.listo{touch-action:auto}
   .nube > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .premio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .premio .sans-t{font-size:calc(var(--e)*.14)}
+  .premio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:calc(var(--e)*.07)}
+  .premio .sans-t{display:block;font-size:calc(var(--e)*.14)}
   .premio .fila{display:flex;align-items:center;gap:12px;margin-top:2px}
-  .premio .script{font-size:calc(var(--e)*.267)}
+  .premio .fila .script{font-size:calc(var(--e)*.267);line-height:.85}
   .premio .rayas{width:22px;height:30px;stroke:var(--salvia);stroke-width:3;stroke-linecap:round}
-  .premio .cora{width:calc(var(--e)*.14);margin-top:6px;fill:var(--salvia)}
-  .premio small{font-size:14px;font-weight:700;color:var(--cafe);opacity:.8;margin-top:6px}
+  #premio-nombre .script{display:block;font-size:calc(var(--e)*.21);line-height:.92}
+  .premio .cora{width:calc(var(--e)*.12);margin-top:6px;fill:var(--salvia)}
+  .premio small{font-size:max(12px,calc(var(--e)*.045));line-height:1.2;font-weight:700;color:var(--cafe);max-width:calc(var(--e)*.5);margin-top:5px;text-wrap:balance}
   #capa{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity 1s}
   .nube.listo #capa{opacity:0;pointer-events:none}
   .nube.listo .premio{animation:pop .7s ease}
@@ -75,14 +74,13 @@
   /* Pantallas bajas: la nube se achica para que "Ver la invitación" se vea sin deslizar */
   @media (max-height:850px){
     #intro{--e:max(180px,min(84vw,340px,(var(--alto) - 272px)/1.655));padding:24px 18px 20px}
-    #para{margin-bottom:0}
+    #para{margin-bottom:4px}
     #intro h1{margin:4px 0 2px}
     #intro h1 .sans-t{font-size:30px}
     #intro h1 .script{font-size:52px}
   }
   @media (max-height:700px){
-    .premio{padding-bottom:calc(var(--e)*.09)}
-    .premio small{font-size:12px;line-height:1.2;max-width:calc(var(--e)*.62);margin-top:3px}
+    .premio small{margin-top:3px}
     .premio .fila{gap:6px}
     .premio .rayas{width:16px;height:22px}
   }
@@ -101,46 +99,38 @@
   .tarjeta::after{content:"";position:absolute;inset:9px;border:2px dashed var(--arena-cl);border-radius:23px;pointer-events:none}
   .asoma{width:150px;margin:40px auto -56px;position:relative;z-index:0}
   .tarjeta{z-index:1}
-  .tarjeta h2{margin:12px 0 12px}
-  .tarjeta h2 .sans-t{display:block;font-size:30px}
-  .tarjeta h2 .script{display:block;font-size:54px;margin-top:-2px}
-  p{font-size:17px}
+  .tarjeta h2{font-size:34px;margin:8px 0 12px;text-wrap:balance}
+  p{font-size:17px;text-wrap:pretty}
   .familia{display:flex;align-items:flex-end;justify-content:center;margin-top:20px}
   .familia .p{width:34%}.familia .b{width:27%}.familia .m{width:34%}
 
   .fecha{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:12px 0 4px}
-  .fecha span{font-size:14px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:8px 0;
+  .fecha span{font-size:18px;font-weight:800;padding:8px 0;
     border-top:2px solid var(--arena-cl);border-bottom:2px solid var(--arena-cl)}
   .fecha b{font-size:86px;font-weight:900;color:var(--salvia);line-height:.9}
-  .hora{font-size:18px;font-weight:800;letter-spacing:.12em}
+  .hora{font-size:18px;font-weight:800}
   .costura{display:flex;align-items:center;gap:10px;margin:22px 4px;color:var(--salvia)}
-  .costura::before,.costura::after{content:"";flex:1;border-top:2px dashed var(--arena-cl)}
+  .costura::before,.costura::after{content:"";flex:1;border-top:2px solid var(--arena-cl)}
   .costura svg{width:18px;fill:currentColor}
   .lugar{display:flex;flex-direction:column;align-items:center;gap:2px}
   .lugar svg.i{width:28px;height:28px;color:var(--salvia);margin-bottom:4px}
   .lugar b{font-size:21px;font-weight:800}
 
   .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
-  .count div{aspect-ratio:1;border-radius:50%;border:2px dashed var(--arena);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--crema)}
+  .count div{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--crema)}
   .count b{font-size:26px;font-weight:900;color:var(--salvia-osc);line-height:1}
-  .count span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+  .count span{font-size:13px;font-weight:700;line-height:1.1;margin-top:3px}
 
   .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--salvia);color:#fff;
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--salvia-osc);color:#fff;
     font-family:var(--sans);font-weight:800;font-size:15px;text-decoration:none;border:0;box-shadow:0 5px 14px rgba(110,127,99,.3)}
-  .btn.claro{background:var(--papel);color:var(--salvia-osc);box-shadow:inset 0 0 0 2px var(--salvia)}
+  .btn.claro{background:var(--papel);color:var(--salvia-osc);box-shadow:inset 0 0 0 2px var(--salvia-osc)}
   .btn.grande{font-size:17px;padding:16px 28px}
   .btn[aria-disabled]{opacity:.55;pointer-events:none}
   .btn:active{transform:scale(.97)}
 
   .ilus{width:120px;margin:0 auto 4px}
-  .regalos{list-style:none;margin-top:18px;text-align:left}
-  .regalos li{margin:9px 0}
-  .regalos a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--crema);
-    color:var(--cafe);text-decoration:none;font-weight:700;border:1.5px solid var(--arena-cl)}
-  .regalos a svg.i{color:var(--salvia)}
-  .regalos a .ir{margin-left:auto;color:var(--arena)}
-  .nota{font-size:15px;font-weight:600;opacity:.8;margin-top:14px}
+  .nota{font-size:15px;font-weight:600;margin-top:14px}
 
   [hidden]{display:none!important}
   .rsvp{margin-top:16px}
@@ -150,7 +140,8 @@
   .rsvp-op button[aria-pressed=true]{background:var(--salvia-osc);border-color:var(--salvia-osc);color:#fff}
   .rsvp label{display:block;text-align:left;font-size:15px;font-weight:700;margin-bottom:6px}
   .rsvp textarea{width:100%;font:600 16px var(--sans);color:var(--cafe);background:var(--crema);border:2px solid var(--arena-cl);border-radius:18px;padding:12px 14px;resize:none;margin-bottom:16px}
-  .rsvp :is(button,textarea,a):focus-visible{outline:3px solid var(--arena);outline-offset:2px}
+  .rsvp textarea::placeholder{color:var(--arena-osc);opacity:1}
+  .rsvp :is(button,textarea,a):focus-visible{outline:3px solid var(--salvia-osc);outline-offset:2px}
   .rsvp button.btn{cursor:pointer}
   .rsvp button:disabled{opacity:.5;cursor:default}
   .rsvp-error{margin-top:18px;padding:16px;border-radius:18px;background:var(--crema)}
@@ -159,12 +150,11 @@
 
   footer{text-align:center;padding:20px 0 50px}
   footer img{width:46%;max-width:200px;margin:0 auto}
-  footer .script{font-size:46px;margin-top:4px}
-  footer .firma{margin-top:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--arena)}
+  footer .limpio{margin-top:26px;box-shadow:0 0 12px 8px var(--crema)}
+  footer .script{font-size:46px}
+  footer .firma{margin-top:10px;font-weight:800;font-size:16px;letter-spacing:.02em;color:var(--arena-osc)}
 
-  .aparece{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
-  .aparece.on{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none;transition:none}#seguir svg,.nube.listo .premio,.nube.listo ~ .abajo{animation:none}#capa{transition:none}html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){#seguir svg,.nube.listo .premio,.nube.listo ~ .abajo{animation:none}#capa{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -177,17 +167,17 @@
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 17.2c-1.6-1.2-3-2.1-3-3.4a1.5 1.5 0 0 1 3-.4 1.5 1.5 0 0 1 3 .4c0 1.3-1.4 2.2-3 3.4z"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.5-5.5-4.5-6-2s3.5 2 6 2zm0 0c1.5-3.5 5.5-4.5 6-2s-3.5 2-6 2z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5l1.3-3.8A8 8 0 1 1 8.4 19z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
-  <symbol id="i-ir" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-baja" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-cora" viewBox="0 0 24 24"><path d="M12 21C6 16.4 2 13 2 8.6A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 10 2.6C22 13 18 16.4 12 21z"/></symbol>
 </svg>
 
 <!-- ===== 1. RASPA Y DESCUBRE ===== -->
 <header id="intro">
-  <p id="para"></p>
-  <p class="eti">Juango y Mafer</p>
-  <h1><span class="sans-t">Tenemos una</span><span class="script">noticia</span></h1>
-  <p id="hint">Raspa la nube de lado a lado</p>
+  <div class="limpio">
+    <p id="para"></p>
+    <p class="eti">Juango y Mafer</p>
+    <h1><span class="sans-t">Tenemos una</span><span class="script">noticia</span></h1>
+  </div>
 
   <div class="escena">
     <img class="lt izq" src="/img/asomado.webp" alt="">
@@ -195,12 +185,16 @@
     <div class="nube" id="nube">
       <svg id="nube-svg" aria-hidden="true"></svg>
       <div class="premio">
-        <span class="sans-t">Es un</span>
-        <div class="fila">
-          <svg class="rayas" viewBox="0 0 22 30"><path d="M3 6l14 4M2 15h16M3 24l14-4"/></svg>
-          <span class="script">niño</span>
-          <svg class="rayas" viewBox="0 0 22 30" style="transform:scaleX(-1)"><path d="M3 6l14 4M2 15h16M3 24l14-4"/></svg>
+        <!-- Con un enlace válido, src/invitation/event.ts lo cambia por el nombre -->
+        <div id="premio-general">
+          <span class="sans-t">Es un</span>
+          <div class="fila">
+            <svg class="rayas" viewBox="0 0 22 30"><path d="M3 6l14 4M2 15h16M3 24l14-4"/></svg>
+            <span class="script">niño</span>
+            <svg class="rayas" viewBox="0 0 22 30" style="transform:scaleX(-1)"><path d="M3 6l14 4M2 15h16M3 24l14-4"/></svg>
+          </div>
         </div>
+        <div id="premio-nombre" hidden></div>
         <svg class="cora" viewBox="0 0 24 24"><use href="#i-cora"/></svg>
         <small>Nuestro leoncito llega en 2027</small>
       </div>
@@ -214,10 +208,10 @@
 
 <!-- ===== 2. INVITACIÓN ===== -->
 <main id="contenido">
-  <section class="tarjeta aparece">
+  <section class="tarjeta">
     <p class="eti">Baby shower</p>
-    <h2><span class="sans-t">Ven a celebrar</span><span class="script">con nosotros</span></h2>
-    <p>Queremos compartir esta alegría contigo y darle la bienvenida a nuestro pequeño león.</p>
+    <h2 class="sans-t">Ven a celebrar con nosotros</h2>
+    <p>Queremos compartir esta alegría contigo y darle la bienvenida a nuestro bebé.</p>
     <div class="familia">
       <img class="p" loading="lazy" width="511" height="640" src="/img/papa.webp" alt="Papá león">
       <img class="b" loading="lazy" width="529" height="640" src="/img/bebe-ramita.webp" alt="León bebé">
@@ -225,20 +219,25 @@
     </div>
   </section>
 
-  <img class="asoma aparece" width="507" height="560" src="/img/asomado.webp" alt="">
-  <section class="tarjeta aparece">
+  <img class="asoma" width="507" height="560" src="/img/asomado.webp" alt="">
+  <section class="tarjeta">
     <p class="eti">Te esperamos el</p>
     <div class="fecha"><span>Sábado</span><b>23</b><span>Enero</span></div>
     <p class="hora">2027 · 4:00 PM</p>
     <div class="costura"><svg viewBox="0 0 24 24"><use href="#i-cora"/></svg></div>
     <div class="lugar">
       <svg class="i"><use href="#i-pin"/></svg>
-      <b>Urb. La Campiña</b>
+      <b id="lugar-calle">Urb. La Campiña</b>
+      <span id="lugar-zona" hidden></span>
       <span>Socabaya, Arequipa</span>
     </div>
     <div class="btns">
       <a class="btn" id="mapa" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg>Cómo llegar</a>
       <a class="btn claro" id="cal" target="_blank" rel="noopener"><svg class="i"><use href="#i-cal"/></svg>Agendar</a>
+    </div>
+    <div id="lugar-aviso" aria-live="polite" hidden>
+      <p class="nota" id="lugar-aviso-texto"></p>
+      <div class="btns"><button type="button" class="btn claro" id="lugar-reintentar" hidden>Reintentar</button></div>
     </div>
     <div class="costura"><svg viewBox="0 0 24 24"><use href="#i-cora"/></svg></div>
     <p class="eti">Faltan</p>
@@ -251,18 +250,9 @@
     <p id="ya" style="display:none;font-size:20px;font-weight:800;margin-top:12px">¡Hoy es el gran día!</p>
   </section>
 
-  <section class="tarjeta aparece">
-    <img class="ilus" loading="lazy" width="551" height="424" src="/img/zapatitos.webp" alt="">
-    <p class="eti">Lista de regalos</p>
-    <h2><span class="sans-t">Ideas para</span><span class="script">el bebé</span></h2>
-    <ul class="regalos" id="regalos"></ul>
-    <p class="nota">Tu presencia es nuestro mejor regalo</p>
-  </section>
-
-  <section class="tarjeta aparece">
+  <section class="tarjeta">
     <img class="ilus" loading="lazy" width="560" height="420" src="/img/sonajero.webp" alt="">
-    <p class="eti">Asistencia</p>
-    <h2><span class="sans-t">¿Nos</span><span class="script">acompañas?</span></h2>
+    <h2 class="sans-t">¿Nos acompañas?</h2>
     <p id="limite">Nos ayudas mucho confirmando pronto.</p>
 
     <!-- Lo controla src/invitation/rsvp.ts -->
@@ -303,26 +293,33 @@
     </div>
   </section>
 
-  <footer class="aparece">
+  <section class="tarjeta" id="wishlist-tarjeta" hidden>
+    <img class="ilus" loading="lazy" width="551" height="424" src="/img/zapatitos.webp" alt="">
+    <h2 class="sans-t">Nuestra wishlist</h2>
+    <p>Tu presencia es nuestro mejor regalo. Si quieres darle un detalle al bebé, armamos una lista en Infanti.</p>
+    <div class="btns">
+      <a class="btn grande" id="wishlist" target="_blank" rel="noopener"><svg class="i"><use href="#i-gift"/></svg>Ver la wishlist</a>
+    </div>
+  </section>
+
+  <footer>
     <img loading="lazy" width="529" height="640" src="/img/bebe-ramita.webp" alt="León bebé sonriendo">
-    <p class="script">¡Te esperamos!</p>
-    <p class="firma">Juango y Mafer</p>
+    <div class="limpio">
+      <p class="script">¡Te esperamos!</p>
+      <p class="firma">Juango y Mafer</p>
+    </div>
   </footer>
 </main>
 
 <script>
   // ===== DATOS EDITABLES ===== (WhatsApp y fecha límite: src/config.ts)
+  // El nombre, la dirección exacta y la wishlist son privados: están en Supabase, no en este archivo.
   // Si cambias fecha, hora o lugar, cámbialos también en public/baby-shower.ics (calendario de Apple, en UTC).
   const CONFIG = {
     inicio: '2027-01-23T16:00:00-05:00',   // hora de Perú
     fin:    '2027-01-23T20:00:00-05:00',   // hora fin aproximada (para el calendario)
     titulo: 'Baby shower de Juango y Mafer',
     lugar:  'Urb. La Campiña, Socabaya, Arequipa, Perú',
-    regalos: [                             // { nombre: 'Coche', url: 'https://...' }
-      { nombre: 'Regalo 1 (por definir)', url: '#' },
-      { nombre: 'Regalo 2 (por definir)', url: '#' },
-      { nombre: 'Regalo 3 (por definir)', url: '#' },
-    ],
   };
   // ============================
   const $ = id => document.getElementById(id);
@@ -394,9 +391,9 @@
     for (let f = 0, y = 26; y < h; f++, y += 46)
       for (let k = 0, x = 22 + (f % 2) * 23; x < w; k++, x += 46) (f + k) % 2 ? estrella(ctx, x, y, 7) : corazon(ctx, x, y, 7);
     ctx.fillStyle = '#FFFDF8';
-    ctx.beginPath(); caja(ctx, w * .18, h / 2 - w * .095, w * .64, w * .19, w * .095); ctx.fill();
-    ctx.fillStyle = '#6E7F63'; ctx.font = `800 ${w * .06}px Nunito, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('Raspa aquí', w / 2, h / 2 + 1);
+    ctx.beginPath(); caja(ctx, w * .13, h / 2 - w * .095, w * .74, w * .19, w * .095); ctx.fill();
+    ctx.fillStyle = '#5F7055'; ctx.font = `800 ${w * .06}px Nunito, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Raspa de lado a lado', w / 2, h / 2 + 1);
     ctx.restore();
     llenosIni = contarLlenos();
     ctx.globalCompositeOperation = 'destination-out';
@@ -413,7 +410,7 @@
   function revisar() { if (1 - contarLlenos() / llenosIni > .35) revelar(); }
   function revelar() {
     if (revelado) return; revelado = true;
-    nube.classList.add('listo'); $('hint').style.opacity = 0;
+    nube.classList.add('listo'); 
     navigator.vibrate && navigator.vibrate([60, 40, 120]);
     lanzarConfeti();
     $('seguir').classList.remove('claro'); $('seguir-txt').textContent = 'Ver la invitación'; $('seguir-ico').removeAttribute('hidden');
@@ -472,20 +469,6 @@
     $('cal').href = 'baby-shower.ics'; $('cal').removeAttribute('target');
   }
 
-  CONFIG.regalos.forEach(r => {
-    const li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('span');
-    a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; t.textContent = r.nombre;
-    a.innerHTML = '<svg class="i"><use href="#i-gift"/></svg>';
-    a.appendChild(t);
-    a.insertAdjacentHTML('beforeend', '<svg class="i ir"><use href="#i-ir"/></svg>');
-    li.appendChild(a); $('regalos').appendChild(li);
-  });
-
-  function observar() {
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), { threshold: .12 });
-    document.querySelectorAll('.aparece').forEach(el => io.observe(el));
-  }
-  observar();
 </script>
 <script type="module" src="/src/invitation/rsvp.ts"></script>
 </body>

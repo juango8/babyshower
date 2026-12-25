@@ -6,3 +6,12 @@ export interface GuestInfo {
   status: GuestStatus
   message: string | null
 }
+
+/** Private event data, only returned for a valid token (get_event_details RPC). */
+export interface EventDetails {
+  babyName: string
+  street: string
+  area: string
+  mapPoint: string
+  wishlistUrl: string
+}

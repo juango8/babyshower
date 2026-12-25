@@ -5,7 +5,7 @@ Mismo backend que `wedding-invitation`, sin servidor propio: GitHub Pages + Supa
 
 | Página | Archivos | Qué hace |
 |---|---|---|
-| `/babyshower/?g=<token>` | `index.html`, `src/invitation/`, `src/lib/api.ts` | Invitación. Sin React ni supabase-js: solo llama a `get_guest` y `submit_rsvp`. |
+| `/babyshower/?g=<token>` | `index.html`, `src/invitation/`, `src/lib/api.ts` | Invitación. Sin React ni supabase-js: solo llama a `get_guest`, `get_event_details` y `submit_rsvp`. |
 | `/babyshower/manage.html` (o `#/manage`) | `manage.html`, `src/manage/` | Panel con login de Google: invitados, CSV, mensajes de WhatsApp, administradores. |
 
 ## Comandos
@@ -20,7 +20,7 @@ npm run lint
 ## Qué editar
 
 - `src/config.ts`: WhatsApp de contacto, fecha límite y URL pública.
-- `index.html`, objeto `CONFIG`: fecha, lugar y lista de regalos. La fecha y el lugar también van en
+- `index.html`, objeto `CONFIG`: fecha y zona general. La fecha y el lugar también van en
   `public/baby-shower.ics` (calendario de Apple, horas en UTC).
 - `src/manage/messages.ts`: textos que se envían por WhatsApp.
 - `docs/plantilla-invitados.csv`: ejemplo para importar invitados.
@@ -28,12 +28,20 @@ npm run lint
 ## Base de datos
 
 El esquema está en `supabase/migrations/`. La invitación (rol `anon`) no puede leer tablas, solo ejecutar
-dos funciones que buscan una fila por token. El panel depende de RLS: entra quien esté en `admins`.
+tres funciones que piden un token. El panel depende de RLS: entra quien esté en `admins`.
 
 El primer administrador se agrega por SQL. No subas correos a este repo, es público:
 
 ```sql
 insert into public.admins (email) values ('cuenta@gmail.com');
+```
+
+El nombre del bebé, la dirección exacta, el punto del mapa y la wishlist son privados: están en `event_details`
+y solo los recibe quien abre un enlace válido. Se cargan y editan en Supabase, nunca en este repo:
+
+```sql
+insert into public.event_details (baby_name, street, area, map_point, wishlist_url)
+values ('Nombre', 'Calle 123', 'Sector, Urbanización', '-16.0,-71.0', 'https://...');
 ```
 
 `.env` se sube a propósito: solo tiene la URL y la clave *publishable*, que son públicas.

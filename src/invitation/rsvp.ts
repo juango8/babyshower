@@ -1,6 +1,7 @@
 import { DEADLINE, WHATSAPP_PHONE } from '../config'
 import { fetchGuest, hasBackend, submitRsvp } from '../lib/api'
 import type { GuestInfo } from '../types/rsvp'
+import { loadEvent } from './event'
 
 // Tarjeta "¿Nos acompañas?". Los bloques viven en index.html; aquí solo se decide cuál se ve.
 type View = 'cargando' | 'aviso' | 'form' | 'resumen'
@@ -81,7 +82,11 @@ async function load() {
 yes.addEventListener('click', () => choose(true))
 no.addEventListener('click', () => choose(false))
 $('rsvp-cambiar').addEventListener('click', showForm)
-$('rsvp-reintentar').addEventListener('click', () => void load())
+for (const id of ['rsvp-reintentar', 'lugar-reintentar'])
+  $(id).addEventListener('click', () => {
+    void loadEvent(token)
+    if (!guest) void load() // sin esto, reintentar la dirección borraría lo que se está escribiendo
+  })
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault()
@@ -107,3 +112,4 @@ form.addEventListener('submit', async (e) => {
 
 if (DEADLINE) $('limite').textContent = `Por favor confírmanos antes del ${DEADLINE}.`
 void load()
+void loadEvent(token)

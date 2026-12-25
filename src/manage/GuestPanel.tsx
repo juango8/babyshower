@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import type { GuestStatus } from '../types/rsvp'
-import { buildImportPlan, type ImportPlan } from './csvImport'
+import { buildImportPlan, readCsvFile, type ImportPlan } from './csvImport'
 import { GuestFormModal } from './GuestFormModal'
 import { groupMessage, inviteLink, inviteMessage, waSendUrl } from './messages'
 import { useGuests, type AdminGuest } from './useGuests'
@@ -102,18 +102,28 @@ function StatusSelect({ guest, onChange }: { guest: AdminGuest; onChange: (s: Gu
   )
 }
 
-function RowActions({ guest, onEdit, onDelete }: { guest: AdminGuest; onEdit: () => void; onDelete: () => void }) {
+function RowActions({
+  guest,
+  address,
+  onEdit,
+  onDelete,
+}: {
+  guest: AdminGuest
+  address: string | null
+  onEdit: () => void
+  onDelete: () => void
+}) {
   return (
     <div className="flex items-center gap-0.5">
       <CopyButton getText={() => inviteLink(guest.token)} title="Copiar enlace">
         {LinkIcon}
       </CopyButton>
-      <CopyButton getText={() => inviteMessage(guest.full_name, guest.token)} title="Copiar mensaje personalizado">
+      <CopyButton getText={() => inviteMessage(guest.full_name, guest.token, address)} title="Copiar mensaje personalizado">
         {MessageIcon}
       </CopyButton>
       {guest.phone && (
         <a
-          href={waSendUrl(guest.phone, inviteMessage(guest.full_name, guest.token))}
+          href={waSendUrl(guest.phone, inviteMessage(guest.full_name, guest.token, address))}
           target="_blank"
           rel="noopener noreferrer"
           title="Enviar por WhatsApp"
@@ -151,7 +161,7 @@ function RowActions({ guest, onEdit, onDelete }: { guest: AdminGuest; onEdit: ()
 type SortKey = 'name' | 'status' | 'responded'
 
 export function GuestPanel() {
-  const { guests, loading, loadError, refresh, addGuest, updateGuest, deleteGuest, bulkImport, setStatus } = useGuests()
+  const { guests, address, loading, loadError, refresh, addGuest, updateGuest, deleteGuest, bulkImport, setStatus } = useGuests()
 
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<'all' | GuestStatus>('all')
@@ -232,7 +242,7 @@ export function GuestPanel() {
     e.target.value = '' // allow re-selecting the same file
     if (!file) return
     setImportNotice(null)
-    const res = buildImportPlan(await file.text(), guests ?? [])
+    const res = buildImportPlan(await readCsvFile(file), guests ?? [])
     if (res.plan === undefined) setImportNotice({ kind: 'error', text: res.error })
     else setImportPlan({ plan: res.plan, fileName: file.name })
   }
@@ -375,7 +385,7 @@ export function GuestPanel() {
             onChange={(e) => void handleCsvFile(e)}
           />
           {groupGuests.length > 0 && (
-            <CopyButton getText={() => groupMessage(groupGuests)} title={`Copiar mensaje del grupo (${groupGuests.length} enlaces)`}>
+            <CopyButton getText={() => groupMessage(groupGuests, address)} title={`Copiar mensaje del grupo (${groupGuests.length} enlaces)`}>
               <span className="font-sans text-[11px] uppercase tracking-widest underline underline-offset-4">
                 Copiar mensaje del grupo
               </span>
@@ -474,6 +484,7 @@ export function GuestPanel() {
                   <td className="px-4 py-3">
                     <RowActions
                       guest={g}
+                      address={address}
                       onEdit={() => setForm({ open: true, guest: g })}
                       onDelete={() => setDeleting(g)}
                     />
@@ -502,6 +513,7 @@ export function GuestPanel() {
                 <span className="font-sans text-[11px] text-warm-muted">{fmtLima(g.responded_at)}</span>
                 <RowActions
                   guest={g}
+                  address={address}
                   onEdit={() => setForm({ open: true, guest: g })}
                   onDelete={() => setDeleting(g)}
                 />

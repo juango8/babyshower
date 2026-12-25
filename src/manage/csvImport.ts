@@ -3,6 +3,7 @@
 // values mapped to accepted/declined, match-by-normalized-name, and never downgrading
 // an answer already registered through the site.
 import type { GuestStatus } from '../types/rsvp'
+import { normalizePhone } from './phone'
 import type { AdminGuest } from './useGuests'
 
 export interface ImportInsert {
@@ -41,9 +42,26 @@ const norm = (s: string) => stripAccents(String(s ?? '')).toLowerCase().trim()
 /** For CSV headers: additionally drop punctuation ("¿Asistirás?" -> "asistiras"). */
 const normHeader = (s: string) => norm(s).replace(/[^a-z0-9 _]/g, '').trim()
 
+/** Excel for Windows saves plain "CSV" as Windows-1252, not UTF-8: without this "María" arrives broken. */
+export async function readCsvFile(file: File): Promise<string> {
+  const bytes = await file.arrayBuffer()
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+  } catch {
+    return new TextDecoder('windows-1252').decode(bytes)
+  }
+}
+
+/** Excel in Spanish separates with ";". Decided on the header row, ignoring quoted text. */
+function detectDelimiter(src: string): ',' | ';' {
+  const header = src.trimStart().split(/\r?\n|\r/, 1)[0].replace(/"[^"]*"/g, '')
+  return header.split(';').length > header.split(',').length ? ';' : ','
+}
+
 // Minimal RFC4180 parser (quotes, escaped quotes, CRLF). Returns array of rows.
 function parseCsv(text: string): string[][] {
   const src = text.replace(/^\uFEFF/, '')
+  const delimiter = detectDelimiter(src)
   const rows: string[][] = []
   let row: string[] = []
   let field = ''
@@ -58,7 +76,7 @@ function parseCsv(text: string): string[][] {
         } else inQuotes = false
       } else field += c
     } else if (c === '"') inQuotes = true
-    else if (c === ',') {
+    else if (c === delimiter) {
       row.push(field)
       field = ''
     } else if (c === '\n' || c === '\r') {
@@ -84,17 +102,11 @@ const HEADER_ALIASES: Record<string, string[]> = {
 
 function mapStatus(raw: string): GuestStatus {
   const v = norm(raw)
-  if (!v || /pend|sin respuesta/.test(v)) return 'pending'
+  // Before the "confirm" check below: "por confirmar" and "no confirmado" are not answers yet.
+  if (!v || /pend|sin respuesta|(por|sin|falta|no( ha)?) (confirm|respond)/.test(v)) return 'pending'
   if (/(pena|no podr|no asist|no ire|no voy|declin|rechaz)/.test(v) || v === 'no') return 'declined'
   if (/(gusto|acept|confirm|asist|\bsi\b|\byes\b)/.test(v)) return 'accepted'
   return 'pending'
-}
-
-function mapPhone(raw: string): string | null {
-  const d = String(raw ?? '').replace(/\D/g, '')
-  if (!d) return null
-  // Peruvian mobiles are 9 digits starting with 9 — add the country code if missing.
-  return /^9\d{8}$/.test(d) ? '51' + d : d
 }
 
 export function buildImportPlan(
@@ -125,7 +137,7 @@ export function buildImportPlan(
       plan.skipped++
       continue
     }
-    const phone = idx.phone !== undefined ? mapPhone(row[idx.phone]) : null
+    const phone = idx.phone !== undefined ? normalizePhone(String(row[idx.phone] ?? '')) : null
     const group = idx.group_label !== undefined ? String(row[idx.group_label] ?? '').trim() || null : null
     const status = idx.status !== undefined ? mapStatus(row[idx.status]) : 'pending'
     const message = idx.message !== undefined ? String(row[idx.message] ?? '').trim().slice(0, 500) || null : null

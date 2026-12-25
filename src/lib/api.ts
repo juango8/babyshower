@@ -1,4 +1,4 @@
-import type { GuestInfo, GuestStatus } from '../types/rsvp'
+import type { EventDetails, GuestInfo, GuestStatus } from '../types/rsvp'
 
 // La invitación usa fetch directo a los RPC: así no carga supabase-js en el celular del invitado.
 const URL_BASE = import.meta.env.VITE_SUPABASE_URL
@@ -39,6 +39,21 @@ export async function fetchGuest(token: string): Promise<GuestLookup> {
     if (rows.length === 0) return { kind: 'invalid' }
     const { full_name, status, message } = rows[0]
     return { kind: 'found', guest: { fullName: full_name, status, message } }
+  } catch {
+    return { kind: 'error' }
+  }
+}
+
+export type EventLookup = { kind: 'found'; event: EventDetails } | { kind: 'invalid' } | { kind: 'error' }
+
+export async function fetchEventDetails(token: string): Promise<EventLookup> {
+  try {
+    const rows = await rpc<
+      { baby_name: string; street: string; area: string; map_point: string; wishlist_url: string }[]
+    >('get_event_details', { p_token: token })
+    if (rows.length === 0) return { kind: 'invalid' }
+    const { baby_name, street, area, map_point, wishlist_url } = rows[0]
+    return { kind: 'found', event: { babyName: baby_name, street, area, mapPoint: map_point, wishlistUrl: wishlist_url } }
   } catch {
     return { kind: 'error' }
   }

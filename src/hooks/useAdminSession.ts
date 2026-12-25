@@ -6,6 +6,7 @@ export type AdminState =
   | { kind: 'no_backend' } // app built without Supabase env vars
   | { kind: 'loading' }
   | { kind: 'signed_out' }
+  | { kind: 'check_failed' } // could not ask the server; says nothing about the permission
   | { kind: 'unauthorized'; email: string }
   | { kind: 'admin'; email: string }
 
@@ -13,10 +14,12 @@ export function useAdminSession(): {
   state: AdminState
   signIn: () => Promise<void>
   signOut: () => Promise<void>
+  retry: () => void
 } {
   // undefined = still restoring from storage / exchanging the OAuth code
   const [session, setSession] = useState<Session | null | undefined>(undefined)
-  const [adminCheck, setAdminCheck] = useState<{ email: string; isAdmin: boolean } | null>(null)
+  const [adminCheck, setAdminCheck] = useState<{ email: string; result: 'admin' | 'denied' | 'failed' } | null>(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     if (!supabase) return
@@ -39,12 +42,17 @@ export function useAdminSession(): {
     const sb = supabase
     let cancelled = false
     void sb.rpc('is_admin').then(({ data, error }) => {
-      if (!cancelled) setAdminCheck({ email, isAdmin: !error && data === true })
+      if (!cancelled) setAdminCheck({ email, result: error ? 'failed' : data === true ? 'admin' : 'denied' })
     })
     return () => {
       cancelled = true
     }
-  }, [email])
+  }, [email, attempt])
+
+  const retry = useCallback(() => {
+    setAdminCheck(null)
+    setAttempt((n) => n + 1)
+  }, [])
 
   const signIn = useCallback(async () => {
     if (!supabase) return
@@ -67,8 +75,9 @@ export function useAdminSession(): {
   else if (session === undefined) state = { kind: 'loading' }
   else if (session === null || !email) state = { kind: 'signed_out' }
   else if (!adminCheck || adminCheck.email !== email) state = { kind: 'loading' }
-  else if (adminCheck.isAdmin) state = { kind: 'admin', email }
+  else if (adminCheck.result === 'failed') state = { kind: 'check_failed' }
+  else if (adminCheck.result === 'admin') state = { kind: 'admin', email }
   else state = { kind: 'unauthorized', email }
 
-  return { state, signIn, signOut }
+  return { state, signIn, signOut, retry }
 }

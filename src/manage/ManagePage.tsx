@@ -65,6 +65,29 @@ function Unauthorized({ email, onSignOut }: { email: string; onSignOut: () => vo
   )
 }
 
+function CheckFailed({ onRetry, onSignOut }: { onRetry: () => void; onSignOut: () => void }) {
+  return (
+    <CenteredCard>
+      <p className="font-serif text-2xl text-warm-text">No se pudo comprobar tu acceso</p>
+      <p className="font-sans text-sm text-warm-muted leading-relaxed">Revisa tu conexión a internet y vuelve a intentarlo.</p>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="w-full bg-rose border border-rose text-white font-sans text-[12px] uppercase tracking-widest px-6 py-3 hover:bg-rose-dark hover:border-rose-dark transition-colors duration-300"
+      >
+        Reintentar
+      </button>
+      <button
+        type="button"
+        onClick={onSignOut}
+        className="font-sans text-[11px] uppercase tracking-widest text-warm-muted underline underline-offset-4 hover:text-rose transition-colors"
+      >
+        Cerrar sesión
+      </button>
+    </CenteredCard>
+  )
+}
+
 function AdminShell({ email, onSignOut }: { email: string; onSignOut: () => void }) {
   return (
     <div className="min-h-screen bg-warm-light">
@@ -94,7 +117,7 @@ function AdminShell({ email, onSignOut }: { email: string; onSignOut: () => void
 }
 
 export function ManagePage() {
-  const { state, signIn, signOut } = useAdminSession()
+  const { state, signIn, signOut, retry } = useAdminSession()
 
   switch (state.kind) {
     case 'no_backend':
@@ -114,6 +137,8 @@ export function ManagePage() {
       )
     case 'signed_out':
       return <LoginScreen onSignIn={() => void signIn()} />
+    case 'check_failed':
+      return <CheckFailed onRetry={retry} onSignOut={() => void signOut()} />
     case 'unauthorized':
       return <Unauthorized email={state.email} onSignOut={() => void signOut()} />
     case 'admin':

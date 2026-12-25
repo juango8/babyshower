@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { normalizePhone } from './phone'
 import type { AdminGuest, GuestInput } from './useGuests'
 
 const inputClass =
@@ -27,7 +28,7 @@ export function GuestFormModal({
     setFailed(false)
     const ok = await onSave({
       full_name: fullName,
-      phone: phone.replace(/\D/g, '') || null,
+      phone: normalizePhone(phone),
       group_label: group.trim() || null,
     })
     setSaving(false)

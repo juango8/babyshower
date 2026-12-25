@@ -26,6 +26,7 @@ export interface GuestInput {
 export function useGuests() {
   const [guests, setGuests] = useState<AdminGuest[] | null>(null)
   const [loadError, setLoadError] = useState(false)
+  const [address, setAddress] = useState<string | null>(null)
 
   const refresh = useCallback(async () => {
     if (!supabase) return
@@ -40,6 +41,13 @@ export function useGuests() {
 
   useEffect(() => {
     void refresh()
+    void supabase
+      ?.from('event_details')
+      .select('street, area')
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data) setAddress(`${data.street}, ${data.area}`)
+      })
   }, [refresh])
 
   const addGuest = useCallback(
@@ -111,6 +119,8 @@ export function useGuests() {
 
   return {
     guests,
+    /** Exact address for the WhatsApp messages; null while loading or if it failed. */
+    address,
     loading: guests === null && !loadError,
     loadError,
     refresh,
