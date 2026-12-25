@@ -47,5 +47,5 @@ insert into public.admins (email) values ('cuenta@gmail.com');
 
 ## Publicación
 
-Cada push a `main` publica con `deploy.yml` (Settings, Pages, Source: GitHub Actions).
+Por ahora es manual: Actions, `Publicar en GitHub Pages`, Run workflow (antes: Settings, Pages, Source: GitHub Actions).
 `keepalive.yml` consulta Supabase dos veces por semana, porque el plan gratis pausa el proyecto tras 7 días sin uso.
