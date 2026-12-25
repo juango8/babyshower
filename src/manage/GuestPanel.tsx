@@ -43,7 +43,28 @@ async function copyText(text: string): Promise<boolean> {
 
 // ---------- small components ----------
 
-function CopyButton({ getText, title, children }: { getText: () => string; title: string; children: React.ReactNode }) {
+/** Ícono con su nombre debajo: en el celular no hay tooltip que lo explique. */
+const ACTION = 'flex w-[52px] flex-col items-center gap-1 rounded-lg py-1.5 font-sans text-[10px] leading-none transition-colors hover:bg-warm-light'
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-5 h-5" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d={d} />
+    </svg>
+  )
+}
+
+function CopyButton({
+  getText,
+  title,
+  label,
+  children,
+}: {
+  getText: () => string
+  title: string
+  label?: string
+  children: React.ReactNode
+}) {
   const [copied, setCopied] = useState(false)
   return (
     <button
@@ -56,33 +77,24 @@ function CopyButton({ getText, title, children }: { getText: () => string; title
           setTimeout(() => setCopied(false), 1500)
         }
       }}
-      className={`p-1.5 transition-colors ${copied ? 'text-rose-dark' : 'text-warm-muted hover:text-rose'}`}
+      className={`${label ? ACTION : 'p-1.5 transition-colors'} ${copied ? 'text-rose-dark' : 'text-warm-muted hover:text-rose'}`}
     >
-      {copied ? (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
-      ) : (
-        children
-      )}
+      {copied ? <Icon d="M5 13l4 4L19 7" /> : children}
+      {label && <span aria-live="polite">{copied ? 'Copiado' : label}</span>}
     </button>
   )
 }
 
-const LinkIcon = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-4 h-4">
-    <path strokeLinecap="round" d="M13.5 10.5L21 3m-5 0h5v5M10.5 13.5L3 21m5 0H3v-5" />
-  </svg>
-)
-
-const MessageIcon = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-4 h-4">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h8m-8 4h5m-9 7V6a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H8l-4 4z" />
-  </svg>
-)
+const ICON = {
+  link: 'M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71',
+  copyText:
+    'M11 9h8a2 2 0 012 2v8a2 2 0 01-2 2h-8a2 2 0 01-2-2v-8a2 2 0 012-2zM5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1M12.5 13.5h5M12.5 17h3',
+  edit: 'M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z',
+  trash: 'M4 6h16M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2M18 6l-.8 14a1 1 0 01-1 1H7.8a1 1 0 01-1-1L6 6M10 11v6M14 11v6',
+}
 
 const WaIcon = (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
   </svg>
 )
@@ -114,43 +126,41 @@ function RowActions({
   onDelete: () => void
 }) {
   return (
-    <div className="flex items-center gap-0.5">
-      <CopyButton getText={() => inviteLink(guest.token)} title="Copiar enlace">
-        {LinkIcon}
+    <div className="flex items-start justify-between sm:justify-start sm:gap-2 lg:gap-0">
+      <CopyButton getText={() => inviteLink(guest.token)} title="Copiar enlace" label="Enlace">
+        <Icon d={ICON.link} />
       </CopyButton>
-      <CopyButton getText={() => inviteMessage(guest.full_name, guest.token, address)} title="Copiar mensaje personalizado">
-        {MessageIcon}
+      <CopyButton
+        getText={() => inviteMessage(guest.full_name, guest.token, address)}
+        title="Copiar mensaje personalizado"
+        label="Mensaje"
+      >
+        <Icon d={ICON.copyText} />
       </CopyButton>
-      {guest.phone && (
+      {guest.phone ? (
         <a
           href={waSendUrl(guest.phone, inviteMessage(guest.full_name, guest.token, address))}
           target="_blank"
           rel="noopener noreferrer"
           title="Enviar por WhatsApp"
-          className="p-1.5 text-warm-muted hover:text-rose-dark transition-colors"
+          className={`${ACTION} text-rose hover:text-rose-dark`}
         >
           {WaIcon}
+          WhatsApp
         </a>
+      ) : (
+        <span title="Agrega su celular para enviarle por WhatsApp" className={`${ACTION} text-warm-muted opacity-40`}>
+          {WaIcon}
+          WhatsApp
+        </span>
       )}
-      <button
-        type="button"
-        onClick={onEdit}
-        title="Editar"
-        className="p-1.5 text-warm-muted hover:text-rose transition-colors"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-4 h-4">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M16.86 4.49a1.9 1.9 0 112.69 2.69L7.5 19.23l-3.61.92.92-3.61L16.86 4.49z" />
-        </svg>
+      <button type="button" onClick={onEdit} title="Editar" className={`${ACTION} text-warm-muted hover:text-rose`}>
+        <Icon d={ICON.edit} />
+        Editar
       </button>
-      <button
-        type="button"
-        onClick={onDelete}
-        title="Eliminar"
-        className="p-1.5 text-warm-muted hover:text-rose transition-colors"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-4 h-4">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M6 7h12M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m-7 0l.7 12.1a1 1 0 001 .9h4.6a1 1 0 001-.9L17 7" />
-        </svg>
+      <button type="button" onClick={onDelete} title="Eliminar" className={`${ACTION} text-warm-muted hover:text-warm-text`}>
+        <Icon d={ICON.trash} />
+        Eliminar
       </button>
     </div>
   )
@@ -440,7 +450,7 @@ export function GuestPanel() {
 
       {/* Desktop table */}
       {filtered.length > 0 && (
-        <div className="hidden md:block bg-white border border-rose-blush/50 overflow-x-auto">
+        <div className="hidden lg:block bg-white border border-rose-blush/50 overflow-x-auto">
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-rose-blush/40">
@@ -481,7 +491,7 @@ export function GuestPanel() {
                       {g.message ?? '—'}
                     </span>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-2 py-3">
                     <RowActions
                       guest={g}
                       address={address}
@@ -498,7 +508,7 @@ export function GuestPanel() {
 
       {/* Mobile cards */}
       {filtered.length > 0 && (
-        <div className="md:hidden space-y-3">
+        <div className="lg:hidden space-y-3">
           {filtered.map((g) => (
             <div key={g.id} className="bg-white border border-rose-blush/50 p-4 space-y-3">
               <div className="flex items-start justify-between gap-3">
@@ -509,8 +519,10 @@ export function GuestPanel() {
                 <StatusSelect guest={g} onChange={(s) => void handleStatus(g.id, s)} />
               </div>
               {g.message && <p className="font-serif italic text-xs text-warm-muted">“{g.message}”</p>}
-              <div className="flex items-center justify-between">
-                <span className="font-sans text-[11px] text-warm-muted">{fmtLima(g.responded_at)}</span>
+              {g.responded_at && (
+                <p className="font-sans text-[11px] text-warm-muted">Respondió: {fmtLima(g.responded_at)}</p>
+              )}
+              <div className="border-t border-rose-blush/30 pt-2">
                 <RowActions
                   guest={g}
                   address={address}
