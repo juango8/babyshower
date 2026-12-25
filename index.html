@@ -36,6 +36,8 @@
   .eti::before,.eti::after{content:"";width:26px;height:2px;border-radius:2px;background:var(--arena);opacity:.8}
 
   /* ===== INTRO ===== */
+  /* --e = ancho de la nube. Todo lo de la escena es proporcional a ella. */
+  #intro{--e:min(84vw,340px)}
   #intro{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 18px 30px;text-align:center}
   #para{font-size:17px;font-weight:700;color:var(--salvia-osc);min-height:26px;margin-bottom:4px}
   #intro h1{margin:8px 0 4px}
@@ -43,24 +45,25 @@
   #intro h1 .script{display:block;font-size:64px;margin-top:-4px}
   #hint{font-size:15px;font-weight:700;color:var(--cafe);opacity:.75;transition:opacity .4s}
 
-  .escena{position:relative;width:min(84vw,340px);margin-top:86px}
-  .escena .lt{position:absolute;width:44%;top:-76px;z-index:0}
+  .escena{position:relative;width:var(--e);margin-top:calc(var(--e)*.27)}
+  .escena .lt{position:absolute;width:44%;top:calc(var(--e)*-.24);z-index:0}
   .escena .lt.izq{left:-2%;transform:rotate(-14deg)}
   .escena .lt.der{right:-2%;transform:rotate(14deg)}
   .nube{position:relative;z-index:1;aspect-ratio:1/1.02;touch-action:none}
+  .nube.listo{touch-action:auto} /* ya revelada, se puede deslizar la página desde la nube */
   .nube > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   .premio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .premio .sans-t{font-size:44px}
+  .premio .sans-t{font-size:calc(var(--e)*.14)}
   .premio .fila{display:flex;align-items:center;gap:12px;margin-top:2px}
-  .premio .script{font-size:84px}
+  .premio .script{font-size:calc(var(--e)*.267)}
   .premio .rayas{width:22px;height:30px;stroke:var(--salvia);stroke-width:3;stroke-linecap:round}
-  .premio .cora{width:44px;margin-top:6px;fill:var(--salvia)}
+  .premio .cora{width:calc(var(--e)*.14);margin-top:6px;fill:var(--salvia)}
   .premio small{font-size:14px;font-weight:700;color:var(--cafe);opacity:.8;margin-top:6px}
   #capa{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity 1s}
   .nube.listo #capa{opacity:0;pointer-events:none}
   .nube.listo .premio{animation:pop .7s ease}
   @keyframes pop{40%{transform:scale(1.08)}}
-  .escena .abajo{position:relative;z-index:2;width:42%;margin:-46px auto 0;transition:transform .6s}
+  .escena .abajo{position:relative;z-index:2;width:42%;margin:calc(var(--e)*-.146) auto 0;transition:transform .6s}
   .nube.listo ~ .abajo{animation:salta .8s ease .2s}
   @keyframes salta{40%{transform:translateY(-18px)}}
 
@@ -68,6 +71,26 @@
   #seguir.on{opacity:1;transform:none;pointer-events:auto}
   #seguir svg{animation:baja 1.4s infinite}
   @keyframes baja{50%{transform:translateY(4px)}}
+  /* Pantallas bajas: la nube se achica para que "Ver la invitación" se vea sin deslizar */
+  @media (max-height:850px){
+    #intro{--e:max(180px,min(84vw,340px,(100svh - 272px)/1.655));padding:24px 18px 20px}
+    #para{margin-bottom:0}
+    #intro h1{margin:4px 0 2px}
+    #intro h1 .sans-t{font-size:30px}
+    #intro h1 .script{font-size:52px}
+  }
+  @media (max-height:700px){
+    .premio{padding-bottom:calc(var(--e)*.09)}
+    .premio small{font-size:12px;line-height:1.2;max-width:calc(var(--e)*.62);margin-top:3px}
+    .premio .fila{gap:6px}
+    .premio .rayas{width:16px;height:22px}
+  }
+  @media (max-height:600px){
+    #intro{--e:max(180px,min(84vw,340px,(100svh - 250px)/1.655))}
+    #intro h1 .sans-t{font-size:25px}
+    #intro h1 .script{font-size:42px}
+    #seguir{margin-top:12px}
+  }
   #confeti{position:fixed;inset:0;pointer-events:none;z-index:50}
 
   /* ===== CONTENIDO ===== */
@@ -365,13 +388,13 @@
     for (let f = 0, y = 26; y < h; f++, y += 46)
       for (let k = 0, x = 22 + (f % 2) * 23; x < w; k++, x += 46) (f + k) % 2 ? estrella(ctx, x, y, 7) : corazon(ctx, x, y, 7);
     ctx.fillStyle = '#FFFDF8';
-    ctx.beginPath(); ctx.roundRect(w / 2 - 100, h / 2 - 30, 200, 60, 30); ctx.fill();
-    ctx.fillStyle = '#6E7F63'; ctx.font = '800 19px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.beginPath(); ctx.roundRect(w * .18, h / 2 - w * .095, w * .64, w * .19, w * .095); ctx.fill();
+    ctx.fillStyle = '#6E7F63'; ctx.font = `800 ${w * .06}px Nunito, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('Raspa aquí', w / 2, h / 2 + 1);
     ctx.restore();
     llenosIni = contarLlenos();
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 44;
+    ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = w * .14;
   }
 
   function pos(e) { const r = capa.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
@@ -381,7 +404,7 @@
     ultimo = p;
     if (++movs % 12 === 0) revisar();
   }
-  function revisar() { if (1 - contarLlenos() / llenosIni > .5) revelar(); }
+  function revisar() { if (1 - contarLlenos() / llenosIni > .35) revelar(); }
   function revelar() {
     if (revelado) return; revelado = true;
     nube.classList.add('listo'); $('hint').style.opacity = 0;
