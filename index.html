@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tenemos una noticia · Juango y Mafer</title>
+<meta name="description" content="Raspa la nube y descubre nuestra gran noticia.">
+<meta property="og:title" content="Juango y Mafer tienen una noticia para ti">
+<meta property="og:description" content="Raspa la nube y descubre la sorpresa. Baby shower · Sábado 23 de enero">
+<meta property="og:image" content="https://juango8.github.io/babyshower/img/og.jpg">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="icon" href="/img/bebe-chupon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#FBF6EC; --papel:#FFFDF8; --salvia:#8A9A7E; --salvia-osc:#6E7F63; --salvia-cl:#DCE3D3;
+    --arena:#C9B49A; --arena-cl:#E9DFCF; --cafe:#6B5444;
+    --sans:'Nunito',system-ui,sans-serif; --script:'Dancing Script',cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--cafe);background-color:var(--crema);line-height:1.5;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg opacity='.55'%3E%3Cpath d='M40 52c-6-5-12-9-12-15a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 6-6 10-12 15z' fill='%23B7C4AC'/%3E%3Cpath d='M190 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%23D9C9B0'/%3E%3Cpath d='M150 170c-5-4-10-7-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 5-5 8-10 12z' fill='%23D9C9B0'/%3E%3Cpath d='M60 180l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z' fill='%23B7C4AC'/%3E%3Ccircle cx='110' cy='100' r='3' fill='%23D9C9B0'/%3E%3Ccircle cx='215' cy='120' r='2.5' fill='%23B7C4AC'/%3E%3Ccircle cx='20' cy='120' r='2' fill='%23D9C9B0'/%3E%3C/g%3E%3C/svg%3E")}
+  body.bloqueado{overflow:hidden;height:100svh}
+  body::before{content:"";position:fixed;inset:10px;border:2px dashed var(--arena);border-radius:26px;pointer-events:none;z-index:40;opacity:.7}
+  img{max-width:100%;display:block;-webkit-user-drag:none;user-select:none}
+  svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  .sans-t{font-family:var(--sans);font-weight:900;color:var(--salvia);letter-spacing:-.01em;line-height:1}
+  .script{font-family:var(--script);font-weight:700;color:var(--salvia);line-height:1;
+    text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,0 3px 0 #fff,3px 0 0 #fff,0 -3px 0 #fff,-3px 0 0 #fff}
+  .eti{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:var(--arena)}
+  .eti::before,.eti::after{content:"";width:26px;height:2px;border-radius:2px;background:var(--arena);opacity:.8}
+
+  /* ===== INTRO ===== */
+  #intro{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 18px 30px;text-align:center}
+  #para{font-size:17px;font-weight:700;color:var(--salvia-osc);min-height:26px;margin-bottom:4px}
+  #intro h1{margin:8px 0 4px}
+  #intro h1 .sans-t{display:block;font-size:34px}
+  #intro h1 .script{display:block;font-size:64px;margin-top:-4px}
+  #hint{font-size:15px;font-weight:700;color:var(--cafe);opacity:.75;transition:opacity .4s}
+
+  .escena{position:relative;width:min(84vw,340px);margin-top:86px}
+  .escena .lt{position:absolute;width:44%;top:-76px;z-index:0}
+  .escena .lt.izq{left:-2%;transform:rotate(-14deg)}
+  .escena .lt.der{right:-2%;transform:rotate(14deg)}
+  .nube{position:relative;z-index:1;aspect-ratio:1/1.02;touch-action:none}
+  .nube > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .premio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .premio .sans-t{font-size:44px}
+  .premio .fila{display:flex;align-items:center;gap:12px;margin-top:2px}
+  .premio .script{font-size:84px}
+  .premio .rayas{width:22px;height:30px;stroke:var(--salvia);stroke-width:3;stroke-linecap:round}
+  .premio .cora{width:44px;margin-top:6px;fill:var(--salvia)}
+  .premio small{font-size:14px;font-weight:700;color:var(--cafe);opacity:.8;margin-top:6px}
+  #capa{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity 1s}
+  .nube.listo #capa{opacity:0;pointer-events:none}
+  .nube.listo .premio{animation:pop .7s ease}
+  @keyframes pop{40%{transform:scale(1.08)}}
+  .escena .abajo{position:relative;z-index:2;width:42%;margin:-46px auto 0;transition:transform .6s}
+  .nube.listo ~ .abajo{animation:salta .8s ease .2s}
+  @keyframes salta{40%{transform:translateY(-18px)}}
+
+  #seguir{margin-top:18px;opacity:0;transform:translateY(10px);transition:all .6s .8s;pointer-events:none}
+  #seguir.on{opacity:1;transform:none;pointer-events:auto}
+  #seguir svg{animation:baja 1.4s infinite}
+  @keyframes baja{50%{transform:translateY(4px)}}
+  #confeti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+  /* ===== CONTENIDO ===== */
+  #contenido{display:none;max-width:460px;margin:0 auto;padding:0 18px 40px}
+  #contenido.on{display:block}
+  .tarjeta{position:relative;background:var(--papel);border-radius:30px;padding:40px 22px 34px;text-align:center;
+    box-shadow:0 10px 30px rgba(107,84,68,.08);margin:34px 0}
+  .tarjeta::after{content:"";position:absolute;inset:9px;border:2px dashed var(--arena-cl);border-radius:23px;pointer-events:none}
+  .asoma{width:150px;margin:40px auto -56px;position:relative;z-index:0}
+  .tarjeta{z-index:1}
+  .tarjeta h2{margin:12px 0 12px}
+  .tarjeta h2 .sans-t{display:block;font-size:30px}
+  .tarjeta h2 .script{display:block;font-size:54px;margin-top:-2px}
+  p{font-size:17px}
+  .familia{display:flex;align-items:flex-end;justify-content:center;margin-top:20px}
+  .familia .p{width:34%}.familia .b{width:27%}.familia .m{width:34%}
+
+  .fecha{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:12px 0 4px}
+  .fecha span{font-size:14px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:8px 0;
+    border-top:2px solid var(--arena-cl);border-bottom:2px solid var(--arena-cl)}
+  .fecha b{font-size:86px;font-weight:900;color:var(--salvia);line-height:.9}
+  .hora{font-size:18px;font-weight:800;letter-spacing:.12em}
+  .costura{display:flex;align-items:center;gap:10px;margin:22px 4px;color:var(--salvia)}
+  .costura::before,.costura::after{content:"";flex:1;border-top:2px dashed var(--arena-cl)}
+  .costura svg{width:18px;fill:currentColor}
+  .lugar{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .lugar svg.i{width:28px;height:28px;color:var(--salvia);margin-bottom:4px}
+  .lugar b{font-size:21px;font-weight:800}
+
+  .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .count div{aspect-ratio:1;border-radius:50%;border:2px dashed var(--arena);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--crema)}
+  .count b{font-size:26px;font-weight:900;color:var(--salvia-osc);line-height:1}
+  .count span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+
+  .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--salvia);color:#fff;
+    font-family:var(--sans);font-weight:800;font-size:15px;text-decoration:none;border:0;box-shadow:0 5px 14px rgba(110,127,99,.3)}
+  .btn.claro{background:var(--papel);color:var(--salvia-osc);box-shadow:inset 0 0 0 2px var(--salvia)}
+  .btn.grande{font-size:17px;padding:16px 28px}
+  .btn[aria-disabled]{opacity:.55;pointer-events:none}
+  .btn:active{transform:scale(.97)}
+
+  .ilus{width:120px;margin:0 auto 4px}
+  .regalos{list-style:none;margin-top:18px;text-align:left}
+  .regalos li{margin:9px 0}
+  .regalos a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--crema);
+    color:var(--cafe);text-decoration:none;font-weight:700;border:1.5px solid var(--arena-cl)}
+  .regalos a svg.i{color:var(--salvia)}
+  .regalos a .ir{margin-left:auto;color:var(--arena)}
+  .nota{font-size:15px;font-weight:600;opacity:.8;margin-top:14px}
+
+  [hidden]{display:none!important}
+  .rsvp{margin-top:16px}
+  .rsvp-t{font-size:23px;font-weight:900;color:var(--salvia-osc);line-height:1.2;margin-bottom:6px;overflow-wrap:anywhere}
+  .rsvp-op{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+  .rsvp-op button{font:800 16px var(--sans);color:var(--cafe);background:var(--crema);border:2px solid var(--arena-cl);border-radius:18px;padding:16px 8px;cursor:pointer}
+  .rsvp-op button[aria-pressed=true]{background:var(--salvia-osc);border-color:var(--salvia-osc);color:#fff}
+  .rsvp label{display:block;text-align:left;font-size:15px;font-weight:700;margin-bottom:6px}
+  .rsvp textarea{width:100%;font:600 16px var(--sans);color:var(--cafe);background:var(--crema);border:2px solid var(--arena-cl);border-radius:18px;padding:12px 14px;resize:none;margin-bottom:16px}
+  .rsvp :is(button,textarea,a):focus-visible{outline:3px solid var(--arena);outline-offset:2px}
+  .rsvp button.btn{cursor:pointer}
+  .rsvp button:disabled{opacity:.5;cursor:default}
+  .rsvp-error{margin-top:18px;padding:16px;border-radius:18px;background:var(--crema)}
+  .rsvp-error p{margin-bottom:12px;font-size:16px}
+  #rsvp-resumen-mensaje{overflow-wrap:anywhere}
+
+  footer{text-align:center;padding:20px 0 50px}
+  footer img{width:46%;max-width:200px;margin:0 auto}
+  footer .script{font-size:46px;margin-top:4px}
+  footer .firma{margin-top:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--arena)}
+
+  .aparece{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .aparece.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none;transition:none}#seguir svg{animation:none}}
+</style>
+</head>
+<body class="bloqueado">
+<script>if (location.hash.startsWith('#/manage')) location.replace('manage.html');</script>
+<canvas id="confeti"></canvas>
+
+<!-- Iconos -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 17.2c-1.6-1.2-3-2.1-3-3.4a1.5 1.5 0 0 1 3-.4 1.5 1.5 0 0 1 3 .4c0 1.3-1.4 2.2-3 3.4z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.5-5.5-4.5-6-2s3.5 2 6 2zm0 0c1.5-3.5 5.5-4.5 6-2s-3.5 2-6 2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5l1.3-3.8A8 8 0 1 1 8.4 19z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
+  <symbol id="i-ir" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-baja" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-cora" viewBox="0 0 24 24"><path d="M12 21C6 16.4 2 13 2 8.6A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 10 2.6C22 13 18 16.4 12 21z"/></symbol>
+</svg>
+
+<!-- ===== 1. RASPA Y DESCUBRE ===== -->
+<header id="intro">
+  <p id="para"></p>
+  <p class="eti">Juango y Mafer</p>
+  <h1><span class="sans-t">Tenemos una</span><span class="script">noticia</span></h1>
+  <p id="hint">Raspa la nube con tu dedo para descubrirla</p>
+
+  <div class="escena">
+    <img class="lt izq" src="/img/asomado.webp" alt="">
+    <img class="lt der" src="/img/saludando.webp" alt="">
+    <div class="nube" id="nube">
+      <svg id="nube-svg" aria-hidden="true"></svg>
+      <div class="premio">
+        <span class="sans-t">Es un</span>
+        <div class="fila">
+          <svg class="rayas" viewBox="0 0 22 30"><path d="M3 6l14 4M2 15h16M3 24l14-4"/></svg>
+          <span class="script">niño</span>
+          <svg class="rayas" viewBox="0 0 22 30" style="transform:scaleX(-1)"><path d="M3 6l14 4M2 15h16M3 24l14-4"/></svg>
+        </div>
+        <svg class="cora" viewBox="0 0 24 24"><use href="#i-cora"/></svg>
+        <small>Nuestro leoncito llega en 2027</small>
+      </div>
+      <canvas id="capa" aria-label="Nube para raspar"></canvas>
+    </div>
+    <img class="abajo" src="/img/sentado-corazon.webp" alt="León bebé abrazando un corazón">
+  </div>
+
+  <a href="#contenido" id="seguir" class="btn">Ver la invitación <svg class="i"><use href="#i-baja"/></svg></a>
+</header>
+
+<!-- ===== 2. INVITACIÓN ===== -->
+<main id="contenido">
+  <section class="tarjeta aparece">
+    <p class="eti">Baby shower</p>
+    <h2><span class="sans-t">Ven a celebrar</span><span class="script">con nosotros</span></h2>
+    <p>Queremos compartir esta alegría contigo y darle la bienvenida a nuestro pequeño león.</p>
+    <div class="familia">
+      <img class="p" src="/img/papa.webp" alt="Papá león">
+      <img class="b" src="/img/bebe-ramita.webp" alt="León bebé">
+      <img class="m" src="/img/mama.webp" alt="Mamá leona">
+    </div>
+  </section>
+
+  <img class="asoma aparece" src="/img/asomado.webp" alt="">
+  <section class="tarjeta aparece">
+    <p class="eti">Te esperamos el</p>
+    <div class="fecha"><span>Sábado</span><b>23</b><span>Enero</span></div>
+    <p class="hora">2027 · 4:00 PM</p>
+    <div class="costura"><svg viewBox="0 0 24 24"><use href="#i-cora"/></svg></div>
+    <div class="lugar">
+      <svg class="i"><use href="#i-pin"/></svg>
+      <b>Urb. La Campiña</b>
+      <span>Socabaya, Arequipa</span>
+    </div>
+    <div class="btns">
+      <a class="btn" id="mapa" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg>Cómo llegar</a>
+      <a class="btn claro" id="cal" target="_blank" rel="noopener"><svg class="i"><use href="#i-cal"/></svg>Agendar</a>
+    </div>
+    <div class="costura"><svg viewBox="0 0 24 24"><use href="#i-cora"/></svg></div>
+    <p class="eti">Faltan</p>
+    <div class="count" id="count">
+      <div><b id="d">--</b><span>días</span></div>
+      <div><b id="h">--</b><span>horas</span></div>
+      <div><b id="m">--</b><span>min</span></div>
+      <div><b id="s">--</b><span>seg</span></div>
+    </div>
+    <p id="ya" style="display:none;font-size:20px;font-weight:800;margin-top:12px">¡Hoy es el gran día!</p>
+  </section>
+
+  <section class="tarjeta aparece">
+    <img class="ilus" src="/img/zapatitos.webp" alt="">
+    <p class="eti">Lista de regalos</p>
+    <h2><span class="sans-t">Ideas para</span><span class="script">el bebé</span></h2>
+    <ul class="regalos" id="regalos"></ul>
+    <p class="nota">Tu presencia es nuestro mejor regalo</p>
+  </section>
+
+  <section class="tarjeta aparece">
+    <img class="ilus" src="/img/sonajero.webp" alt="">
+    <p class="eti">Asistencia</p>
+    <h2><span class="sans-t">¿Nos</span><span class="script">acompañas?</span></h2>
+    <p id="limite">Nos ayudas mucho confirmando pronto.</p>
+
+    <!-- Lo controla src/invitation/rsvp.ts -->
+    <div class="rsvp" aria-live="polite">
+      <p id="rsvp-cargando" class="nota">Cargando tu invitación…</p>
+
+      <div id="rsvp-aviso" hidden>
+        <p class="rsvp-t" id="rsvp-aviso-titulo"></p>
+        <p id="rsvp-aviso-texto"></p>
+        <div class="btns">
+          <button type="button" class="btn claro" id="rsvp-reintentar" hidden>Reintentar</button>
+          <a class="btn rsvp-ws" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg>Escribir por WhatsApp</a>
+        </div>
+      </div>
+
+      <form id="rsvp-form" hidden>
+        <p class="nota">Invitación para</p>
+        <p class="rsvp-t" id="rsvp-nombre"></p>
+        <div class="rsvp-op" role="group" aria-label="¿Asistirás?">
+          <button type="button" id="rsvp-si" aria-pressed="false">Sí, ahí estaré</button>
+          <button type="button" id="rsvp-no" aria-pressed="false">No podré ir</button>
+        </div>
+        <label for="rsvp-mensaje">Un mensaje para los papás (opcional)</label>
+        <textarea id="rsvp-mensaje" rows="3" maxlength="500" placeholder="Escribe unas palabras bonitas"></textarea>
+        <button type="submit" class="btn grande" id="rsvp-enviar" disabled>Enviar respuesta</button>
+        <div id="rsvp-error" class="rsvp-error" role="alert" hidden>
+          <p>No pudimos guardar tu respuesta. Inténtalo de nuevo o avísanos por WhatsApp.</p>
+          <a class="btn claro rsvp-ws" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg>Avisar por WhatsApp</a>
+        </div>
+      </form>
+
+      <div id="rsvp-resumen" hidden>
+        <p class="rsvp-t" id="rsvp-resumen-titulo"></p>
+        <p id="rsvp-resumen-texto"></p>
+        <p id="rsvp-resumen-mensaje" class="nota"></p>
+        <div class="btns"><button type="button" class="btn claro" id="rsvp-cambiar">Cambiar mi respuesta</button></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="aparece">
+    <img src="/img/bebe-ramita.webp" alt="León bebé sonriendo">
+    <p class="script">¡Te esperamos!</p>
+    <p class="firma">Juango y Mafer</p>
+  </footer>
+</main>
+
+<script>
+  // ===== DATOS EDITABLES ===== (WhatsApp y fecha límite: src/config.ts)
+  const CONFIG = {
+    inicio: '2027-01-23T16:00:00-05:00',   // hora de Perú
+    fin:    '2027-01-23T20:00:00-05:00',   // hora fin aproximada (para el calendario)
+    titulo: 'Baby shower de Juango y Mafer',
+    lugar:  'Urb. La Campiña, Socabaya, Arequipa, Perú',
+    regalos: [                             // { nombre: 'Coche', url: 'https://...' }
+      { nombre: 'Regalo 1 (por definir)', url: '#' },
+      { nombre: 'Regalo 2 (por definir)', url: '#' },
+      { nombre: 'Regalo 3 (por definir)', url: '#' },
+    ],
+  };
+  // ============================
+  const $ = id => document.getElementById(id);
+
+  // --- Forma de nube festoneada (como la carátula) ---
+  function circulosNube(w, h) {
+    const r = w * 0.075, m = r * 1.05, pts = [];
+    const lados = [[m, m, w - m, m], [w - m, m, w - m, h - m], [w - m, h - m, m, h - m], [m, h - m, m, m]];
+    lados.forEach(([x1, y1, x2, y2]) => {
+      const n = Math.round(Math.hypot(x2 - x1, y2 - y1) / (r * 1.45));
+      for (let i = 0; i < n; i++) pts.push([x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n]);
+    });
+    return { r, m, pts };
+  }
+  function trazarNube(c, w, h, extra) {
+    const { r, m, pts } = circulosNube(w, h);
+    c.beginPath(); c.roundRect(m - extra, m - extra, w - 2 * m + 2 * extra, h - 2 * m + 2 * extra, r);
+    pts.forEach(([x, y]) => { c.moveTo(x + r + extra, y); c.arc(x, y, r + extra, 0, Math.PI * 2); });
+  }
+  function dibujarNubeSVG() {
+    const n = $('nube'), w = n.clientWidth, h = n.clientHeight, { r, m, pts } = circulosNube(w, h);
+    const forma = (e, col) => `<g fill="${col}"><rect x="${m - e}" y="${m - e}" width="${w - 2 * m + 2 * e}" height="${h - 2 * m + 2 * e}" rx="${r}"/>` +
+      pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r + e}"/>`).join('') + '</g>';
+    const ins = m + r * .55;
+    $('nube-svg').setAttribute('viewBox', `0 0 ${w} ${h}`);
+    $('nube-svg').innerHTML = `<filter id="sombra"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#6B5444" flood-opacity=".12"/></filter>` +
+      `<g filter="url(#sombra)">${forma(3, '#C9B49A')}</g>${forma(0, '#FFFDF8')}` +
+      `<rect x="${ins}" y="${ins}" width="${w - 2 * ins}" height="${h - 2 * ins}" rx="${r * 1.4}" fill="none" stroke="#E2D5C1" stroke-width="2" stroke-dasharray="6 6"/>`;
+  }
+
+  // --- Capa para raspar ---
+  const nube = $('nube'), capa = $('capa'), ctx = capa.getContext('2d', { willReadFrequently: true });
+  let revelado = false, dibujando = false, ultimo = null, movs = 0, llenosIni = 1;
+  function contarLlenos() {
+    const d = ctx.getImageData(0, 0, capa.width, capa.height).data; let n = 0;
+    for (let i = 3; i < d.length; i += 4 * 37) if (d[i] > 50) n++;
+    return n;
+  }
+  function estrella(c, x, y, s) {
+    c.beginPath(); c.moveTo(x, y - s);
+    c.quadraticCurveTo(x, y, x + s, y); c.quadraticCurveTo(x, y, x, y + s);
+    c.quadraticCurveTo(x, y, x - s, y); c.quadraticCurveTo(x, y, x, y - s); c.fill();
+  }
+  function corazon(c, x, y, s) {
+    c.beginPath(); c.moveTo(x, y + s * .9);
+    c.bezierCurveTo(x - s * 1.6, y - s * .2, x - s * .7, y - s * 1.4, x, y - s * .45);
+    c.bezierCurveTo(x + s * .7, y - s * 1.4, x + s * 1.6, y - s * .2, x, y + s * .9); c.fill();
+  }
+  function pintarCapa() {
+    dibujarNubeSVG();
+    const w = nube.clientWidth, h = nube.clientHeight, dpr = window.devicePixelRatio || 1;
+    capa.width = w * dpr; capa.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    trazarNube(ctx, w, h, 0); ctx.save(); ctx.clip();
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#A9B99E'); g.addColorStop(.55, '#C7CFB9'); g.addColorStop(1, '#B6A68C');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 400; i++) {
+      ctx.fillStyle = `rgba(255,255,255,${Math.random() * .4})`;
+      ctx.fillRect(Math.random() * w, Math.random() * h, 1.6, 1.6);
+    }
+    ctx.fillStyle = 'rgba(255,253,248,.5)';
+    for (let f = 0, y = 26; y < h; f++, y += 46)
+      for (let k = 0, x = 22 + (f % 2) * 23; x < w; k++, x += 46) (f + k) % 2 ? estrella(ctx, x, y, 7) : corazon(ctx, x, y, 7);
+    ctx.fillStyle = '#FFFDF8';
+    ctx.beginPath(); ctx.roundRect(w / 2 - 100, h / 2 - 30, 200, 60, 30); ctx.fill();
+    ctx.fillStyle = '#6E7F63'; ctx.font = '800 19px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Raspa aquí', w / 2, h / 2 + 1);
+    ctx.restore();
+    llenosIni = contarLlenos();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 44;
+  }
+
+  function pos(e) { const r = capa.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function raspar(p) {
+    const a = ultimo || p;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(p.x + .1, p.y); ctx.stroke();
+    ultimo = p;
+    if (++movs % 12 === 0) revisar();
+  }
+  function revisar() { if (1 - contarLlenos() / llenosIni > .5) revelar(); }
+  function revelar() {
+    if (revelado) return; revelado = true;
+    nube.classList.add('listo'); $('hint').style.opacity = 0;
+    navigator.vibrate && navigator.vibrate([60, 40, 120]);
+    lanzarConfeti();
+    $('contenido').classList.add('on'); document.body.classList.remove('bloqueado');
+    $('seguir').classList.add('on');
+    observar();
+  }
+  capa.addEventListener('pointerdown', e => { dibujando = true; ultimo = null; capa.setPointerCapture(e.pointerId); raspar(pos(e)); });
+  capa.addEventListener('pointermove', e => dibujando && raspar(pos(e)));
+  ['pointerup', 'pointercancel'].forEach(t => capa.addEventListener(t, () => { dibujando = false; revelado || revisar(); }));
+  document.fonts.ready.then(pintarCapa);
+  let rt; addEventListener('resize', () => { if (!revelado) { clearTimeout(rt); rt = setTimeout(pintarCapa, 200); } });
+
+  // --- Confeti de corazones y estrellas ---
+  function lanzarConfeti() {
+    const c = $('confeti'), x = c.getContext('2d'), dpr = window.devicePixelRatio || 1;
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const col = ['#8A9A7E', '#6E7F63', '#B7C4AC', '#C9B49A', '#A88B6E', '#E9DFCF'];
+    const ps = Array.from({ length: 150 }, () => ({
+      x: innerWidth / 2 + (Math.random() - .5) * 120, y: innerHeight * .5, vx: (Math.random() - .5) * 13, vy: -Math.random() * 15 - 5,
+      s: Math.random() * 5 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .25,
+      c: col[Math.random() * col.length | 0], f: Math.random() * 3 | 0
+    }));
+    let t = 0;
+    (function frame() {
+      x.clearRect(0, 0, innerWidth, innerHeight);
+      ps.forEach(p => {
+        p.vy += .32; p.vx *= .985; p.vy *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c;
+        if (p.f === 0) corazon(x, 0, 0, p.s); else if (p.f === 1) estrella(x, 0, 0, p.s * 1.2);
+        else { x.beginPath(); x.arc(0, 0, p.s * .5, 0, 7); x.fill(); }
+        x.restore();
+      });
+      if (++t < 230) requestAnimationFrame(frame); else x.clearRect(0, 0, innerWidth, innerHeight);
+    })();
+  }
+
+  // --- Cuenta regresiva ---
+  const objetivo = new Date(CONFIG.inicio).getTime(), pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const diff = objetivo - Date.now();
+    if (diff <= 0) { $('count').style.display = 'none'; $('ya').style.display = 'block'; return; }
+    const s = Math.floor(diff / 1000);
+    $('d').textContent = Math.floor(s / 86400); $('h').textContent = pad(Math.floor(s % 86400 / 3600));
+    $('m').textContent = pad(Math.floor(s % 3600 / 60)); $('s').textContent = pad(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // --- Enlaces ---
+  $('mapa').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.lugar);
+  const utc = d => new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(CONFIG.titulo) +
+    '&dates=' + utc(CONFIG.inicio) + '/' + utc(CONFIG.fin) + '&location=' + encodeURIComponent(CONFIG.lugar);
+  if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) {   // Apple: archivo .ics
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//babyshower//ES', 'BEGIN:VEVENT', 'UID:babyshower-20270123@juango8',
+      'DTSTAMP:' + utc(Date.now()), 'DTSTART:' + utc(CONFIG.inicio), 'DTEND:' + utc(CONFIG.fin),
+      'SUMMARY:' + CONFIG.titulo, 'LOCATION:' + CONFIG.lugar.replace(/,/g, '\\,'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    $('cal').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    $('cal').download = 'baby-shower.ics'; $('cal').removeAttribute('target');
+  }
+
+  CONFIG.regalos.forEach(r => {
+    const li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('span');
+    a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; t.textContent = r.nombre;
+    a.innerHTML = '<svg class="i"><use href="#i-gift"/></svg>';
+    a.appendChild(t);
+    a.insertAdjacentHTML('beforeend', '<svg class="i ir"><use href="#i-ir"/></svg>');
+    li.appendChild(a); $('regalos').appendChild(li);
+  });
+
+  function observar() {
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), { threshold: .12 });
+    document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+  }
+</script>
+<script type="module" src="/src/invitation/rsvp.ts"></script>
+</body>
+</html>

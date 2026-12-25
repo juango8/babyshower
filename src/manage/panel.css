@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-size: 18px; }
+  body {
+    @apply bg-warm-light text-warm-text font-sans font-medium;
+    -webkit-font-smoothing: antialiased;
+  }
+  .font-serif { font-weight: 800; }
+  button, select, input, .border { border-radius: 12px; }
+}
