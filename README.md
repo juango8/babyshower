@@ -20,7 +20,8 @@ npm run lint
 ## Qué editar
 
 - `src/config.ts`: WhatsApp de contacto, fecha límite y URL pública.
-- `index.html`, objeto `CONFIG`: fecha, lugar y lista de regalos.
+- `index.html`, objeto `CONFIG`: fecha, lugar y lista de regalos. La fecha y el lugar también van en
+  `public/baby-shower.ics` (calendario de Apple, horas en UTC).
 - `src/manage/messages.ts`: textos que se envían por WhatsApp.
 - `docs/plantilla-invitados.csv`: ejemplo para importar invitados.
 

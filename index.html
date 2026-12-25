@@ -8,6 +8,7 @@
 <meta property="og:title" content="Juango y Mafer tienen una noticia para ti">
 <meta property="og:description" content="Raspa la nube y descubre la sorpresa. Baby shower · Sábado 23 de enero">
 <meta property="og:image" content="https://juango8.github.io/babyshower/img/og.jpg">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#FBF6EC">
 <link rel="icon" href="/img/bebe-chupon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,13 +19,15 @@
     --crema:#FBF6EC; --papel:#FFFDF8; --salvia:#8A9A7E; --salvia-osc:#6E7F63; --salvia-cl:#DCE3D3;
     --arena:#C9B49A; --arena-cl:#E9DFCF; --cafe:#6B5444;
     --sans:'Nunito',system-ui,sans-serif; --script:'Dancing Script',cursive;
+    --alto:100vh; /* iOS anterior a 15.4 no conoce svh */
   }
+  @supports (height:1svh){:root{--alto:100svh}}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:var(--sans);color:var(--cafe);background-color:var(--crema);line-height:1.5;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg opacity='.55'%3E%3Cpath d='M40 52c-6-5-12-9-12-15a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 6-6 10-12 15z' fill='%23B7C4AC'/%3E%3Cpath d='M190 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%23D9C9B0'/%3E%3Cpath d='M150 170c-5-4-10-7-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 5-5 8-10 12z' fill='%23D9C9B0'/%3E%3Cpath d='M60 180l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z' fill='%23B7C4AC'/%3E%3Ccircle cx='110' cy='100' r='3' fill='%23D9C9B0'/%3E%3Ccircle cx='215' cy='120' r='2.5' fill='%23B7C4AC'/%3E%3Ccircle cx='20' cy='120' r='2' fill='%23D9C9B0'/%3E%3C/g%3E%3C/svg%3E")}
-  img{max-width:100%;display:block;-webkit-user-drag:none;user-select:none}
+  img{max-width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:none}
   svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
   .sans-t{font-family:var(--sans);font-weight:900;color:var(--salvia);letter-spacing:-.01em;line-height:1}
@@ -37,7 +40,7 @@
   /* --e = ancho de la nube. Todo lo de la escena es proporcional a ella. */
   #intro{--e:min(84vw,340px)}
   #intro::before{content:"";position:absolute;inset:10px;border:2px dashed var(--arena);border-radius:26px;pointer-events:none;opacity:.7}
-  #intro{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 18px 30px;text-align:center}
+  #intro{position:relative;min-height:var(--alto);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 18px 30px;text-align:center}
   #para{font-size:17px;font-weight:700;color:var(--salvia-osc);min-height:26px;margin-bottom:4px}
   #intro h1{margin:8px 0 4px}
   #intro h1 .sans-t{display:block;font-size:34px}
@@ -71,7 +74,7 @@
   @keyframes baja{50%{transform:translateY(4px)}}
   /* Pantallas bajas: la nube se achica para que "Ver la invitación" se vea sin deslizar */
   @media (max-height:850px){
-    #intro{--e:max(180px,min(84vw,340px,(100svh - 272px)/1.655));padding:24px 18px 20px}
+    #intro{--e:max(180px,min(84vw,340px,(var(--alto) - 272px)/1.655));padding:24px 18px 20px}
     #para{margin-bottom:0}
     #intro h1{margin:4px 0 2px}
     #intro h1 .sans-t{font-size:30px}
@@ -84,7 +87,7 @@
     .premio .rayas{width:16px;height:22px}
   }
   @media (max-height:600px){
-    #intro{--e:max(180px,min(84vw,340px,(100svh - 250px)/1.655))}
+    #intro{--e:max(180px,min(84vw,340px,(var(--alto) - 250px)/1.655))}
     #intro h1 .sans-t{font-size:25px}
     #intro h1 .script{font-size:42px}
     #seguir{margin-top:12px}
@@ -161,7 +164,7 @@
 
   .aparece{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
   .aparece.on{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none;transition:none}#seguir svg{animation:none}}
+  @media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none;transition:none}#seguir svg,.nube.listo .premio,.nube.listo ~ .abajo{animation:none}#capa{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -216,13 +219,13 @@
     <h2><span class="sans-t">Ven a celebrar</span><span class="script">con nosotros</span></h2>
     <p>Queremos compartir esta alegría contigo y darle la bienvenida a nuestro pequeño león.</p>
     <div class="familia">
-      <img class="p" src="/img/papa.webp" alt="Papá león">
-      <img class="b" src="/img/bebe-ramita.webp" alt="León bebé">
-      <img class="m" src="/img/mama.webp" alt="Mamá leona">
+      <img class="p" loading="lazy" width="511" height="640" src="/img/papa.webp" alt="Papá león">
+      <img class="b" loading="lazy" width="529" height="640" src="/img/bebe-ramita.webp" alt="León bebé">
+      <img class="m" loading="lazy" width="536" height="640" src="/img/mama.webp" alt="Mamá leona">
     </div>
   </section>
 
-  <img class="asoma aparece" src="/img/asomado.webp" alt="">
+  <img class="asoma aparece" width="507" height="560" src="/img/asomado.webp" alt="">
   <section class="tarjeta aparece">
     <p class="eti">Te esperamos el</p>
     <div class="fecha"><span>Sábado</span><b>23</b><span>Enero</span></div>
@@ -249,7 +252,7 @@
   </section>
 
   <section class="tarjeta aparece">
-    <img class="ilus" src="/img/zapatitos.webp" alt="">
+    <img class="ilus" loading="lazy" width="551" height="424" src="/img/zapatitos.webp" alt="">
     <p class="eti">Lista de regalos</p>
     <h2><span class="sans-t">Ideas para</span><span class="script">el bebé</span></h2>
     <ul class="regalos" id="regalos"></ul>
@@ -257,7 +260,7 @@
   </section>
 
   <section class="tarjeta aparece">
-    <img class="ilus" src="/img/sonajero.webp" alt="">
+    <img class="ilus" loading="lazy" width="560" height="420" src="/img/sonajero.webp" alt="">
     <p class="eti">Asistencia</p>
     <h2><span class="sans-t">¿Nos</span><span class="script">acompañas?</span></h2>
     <p id="limite">Nos ayudas mucho confirmando pronto.</p>
@@ -301,7 +304,7 @@
   </section>
 
   <footer class="aparece">
-    <img src="/img/bebe-ramita.webp" alt="León bebé sonriendo">
+    <img loading="lazy" width="529" height="640" src="/img/bebe-ramita.webp" alt="León bebé sonriendo">
     <p class="script">¡Te esperamos!</p>
     <p class="firma">Juango y Mafer</p>
   </footer>
@@ -309,6 +312,7 @@
 
 <script>
   // ===== DATOS EDITABLES ===== (WhatsApp y fecha límite: src/config.ts)
+  // Si cambias fecha, hora o lugar, cámbialos también en public/baby-shower.ics (calendario de Apple, en UTC).
   const CONFIG = {
     inicio: '2027-01-23T16:00:00-05:00',   // hora de Perú
     fin:    '2027-01-23T20:00:00-05:00',   // hora fin aproximada (para el calendario)
@@ -333,9 +337,14 @@
     });
     return { r, m, pts };
   }
+  // Rectángulo redondeado. No usa ctx.roundRect porque no existe en iOS 15.
+  function caja(c, x, y, w, h, r) {
+    c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
   function trazarNube(c, w, h, extra) {
     const { r, m, pts } = circulosNube(w, h);
-    c.beginPath(); c.roundRect(m - extra, m - extra, w - 2 * m + 2 * extra, h - 2 * m + 2 * extra, r);
+    c.beginPath(); caja(c, m - extra, m - extra, w - 2 * m + 2 * extra, h - 2 * m + 2 * extra, r);
     pts.forEach(([x, y]) => { c.moveTo(x + r + extra, y); c.arc(x, y, r + extra, 0, Math.PI * 2); });
   }
   function dibujarNubeSVG() {
@@ -385,7 +394,7 @@
     for (let f = 0, y = 26; y < h; f++, y += 46)
       for (let k = 0, x = 22 + (f % 2) * 23; x < w; k++, x += 46) (f + k) % 2 ? estrella(ctx, x, y, 7) : corazon(ctx, x, y, 7);
     ctx.fillStyle = '#FFFDF8';
-    ctx.beginPath(); ctx.roundRect(w * .18, h / 2 - w * .095, w * .64, w * .19, w * .095); ctx.fill();
+    ctx.beginPath(); caja(ctx, w * .18, h / 2 - w * .095, w * .64, w * .19, w * .095); ctx.fill();
     ctx.fillStyle = '#6E7F63'; ctx.font = `800 ${w * .06}px Nunito, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('Raspa aquí', w / 2, h / 2 + 1);
     ctx.restore();
@@ -420,6 +429,7 @@
 
   // --- Confeti de corazones y estrellas ---
   function lanzarConfeti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const c = $('confeti'), x = c.getContext('2d'), dpr = window.devicePixelRatio || 1;
     c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
     const col = ['#8A9A7E', '#6E7F63', '#B7C4AC', '#C9B49A', '#A88B6E', '#E9DFCF'];
@@ -458,12 +468,8 @@
   const utc = d => new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, '');
   $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(CONFIG.titulo) +
     '&dates=' + utc(CONFIG.inicio) + '/' + utc(CONFIG.fin) + '&location=' + encodeURIComponent(CONFIG.lugar);
-  if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) {   // Apple: archivo .ics
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//babyshower//ES', 'BEGIN:VEVENT', 'UID:babyshower-20270123@juango8',
-      'DTSTAMP:' + utc(Date.now()), 'DTSTART:' + utc(CONFIG.inicio), 'DTEND:' + utc(CONFIG.fin),
-      'SUMMARY:' + CONFIG.titulo, 'LOCATION:' + CONFIG.lugar.replace(/,/g, '\\,'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-    $('cal').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-    $('cal').download = 'baby-shower.ics'; $('cal').removeAttribute('target');
+  if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) {   // Apple: archivo public/baby-shower.ics
+    $('cal').href = 'baby-shower.ics'; $('cal').removeAttribute('target');
   }
 
   CONFIG.regalos.forEach(r => {

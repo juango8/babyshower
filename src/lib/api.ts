@@ -9,14 +9,21 @@ const TIMEOUT_MS = 8000
 export const hasBackend = Boolean(URL_BASE && KEY)
 
 async function rpc<T>(name: string, body: Record<string, unknown>): Promise<T> {
-  const res = await fetch(`${URL_BASE}/rest/v1/rpc/${name}`, {
-    method: 'POST',
-    headers: { apikey: KEY!, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  })
-  if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`)
-  return res.json() as Promise<T>
+  // AbortSignal.timeout() no existe en iOS 15.
+  const abort = new AbortController()
+  const timer = setTimeout(() => abort.abort(), TIMEOUT_MS)
+  try {
+    const res = await fetch(`${URL_BASE}/rest/v1/rpc/${name}`, {
+      method: 'POST',
+      headers: { apikey: KEY!, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: abort.signal,
+    })
+    if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`)
+    return (await res.json()) as T
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 export type GuestLookup =
