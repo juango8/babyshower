@@ -5,7 +5,13 @@ export interface Gift {
   detail: string | null
   approxPrice: number | null
   photoPath: string | null
-  /** taken: lo reservó otra persona, sin decir quién. */
+  /** Unidades que se necesitan. */
+  quantity: number
+  /** Unidades que reservó este invitado. */
+  mine: number
+  /** Unidades que nadie ha reservado. */
+  available: number
+  /** taken: otras personas reservaron todas, sin decir quiénes. */
   status: 'free' | 'mine' | 'taken'
   offers: GiftOffer[]
 }

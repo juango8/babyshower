@@ -40,6 +40,7 @@ export function GiftFormModal({
   const [name, setName] = useState(initial?.name ?? '')
   const [detail, setDetail] = useState(initial?.detail ?? '')
   const [approx, setApprox] = useState(initial?.approxPrice?.toString() ?? '')
+  const [quantity, setQuantity] = useState(String(initial?.quantity ?? 1))
   const [offers, setOffers] = useState<OfferDraft[]>(
     () =>
       initial?.offers.map((o) => ({
@@ -145,9 +146,13 @@ export function GiftFormModal({
     }
     const approxPrice = offers.length === 0 ? parsePrice(approx) : null
     if (approxPrice === undefined) return warn('Revisa el precio aproximado.')
+    const units = Number(quantity)
+    if (!/^\d+$/.test(quantity.trim()) || units < 1 || units > 99) return warn('La cantidad debe ser un número del 1 al 99.')
+    const reserved = initial?.reservations.reduce((sum, r) => sum + r.quantity, 0) ?? 0
+    if (units < reserved) return warn(`Ya hay ${reserved} reservados. La cantidad no puede ser menor.`)
     setSaving(true)
     setNotice(null)
-    const ok = await onSave({ name: name.trim(), detail: detail.trim() || null, approxPrice, offers: parsed, newPhoto: photo })
+    const ok = await onSave({ name: name.trim(), detail: detail.trim() || null, approxPrice, quantity: units, offers: parsed, newPhoto: photo })
     setSaving(false)
     if (ok) onClose()
     else warn('No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.')
@@ -241,9 +246,21 @@ export function GiftFormModal({
           <input id={id} value={detail} onChange={(e) => setDetail(e.target.value)} placeholder="Talla, color, marca" className={INPUT} />
         )}
       </Field>
+      <Field label="Cantidad que necesitan">
+        {(id) => (
+          <input
+            id={id}
+            inputMode="numeric"
+            autoComplete="off"
+            value={quantity}
+            onChange={(e) => setQuantity(e.target.value)}
+            className={`${INPUT} !w-28`}
+          />
+        )}
+      </Field>
 
       {offers.length === 0 ? (
-        <Field label="Precio aproximado, opcional">
+        <Field label="Precio aproximado por unidad, opcional">
           {(id) => (
             <input
               id={id}
@@ -257,7 +274,7 @@ export function GiftFormModal({
         </Field>
       ) : (
         <>
-          <h3 className="pt-1 text-lg font-extrabold">Tiendas, link y precio</h3>
+          <h3 className="pt-1 text-lg font-extrabold">Tiendas, link y precio por unidad</h3>
           {offers.map((offer) => {
             const update = (patch: Partial<OfferDraft>) =>
               setOffers(offers.map((o) => (o.key === offer.key ? { ...o, ...patch } : o)))

@@ -85,6 +85,9 @@ interface GiftRow {
   detail: string | null
   approx_price: number | null
   photo_path: string | null
+  quantity: number
+  mine: number
+  available: number
   status: Gift['status']
   offers: {
     store: string
@@ -116,9 +119,14 @@ export async function fetchGifts(token: string): Promise<GiftsLookup> {
 
 export type ReserveResult = 'ok' | 'taken' | 'not_found' | 'error'
 
-export async function reserveGift(token: string, giftId: string): Promise<ReserveResult> {
+/** quantity es el total que el invitado quiere tener reservado, no lo que se suma. */
+export async function reserveGift(token: string, giftId: string, quantity: number): Promise<ReserveResult> {
   try {
-    return await rpc<Exclude<ReserveResult, 'error'>>('reserve_gift', { p_token: token, p_gift_id: giftId })
+    return await rpc<Exclude<ReserveResult, 'error'>>('reserve_gift', {
+      p_token: token,
+      p_gift_id: giftId,
+      p_quantity: quantity,
+    })
   } catch {
     return 'error'
   }

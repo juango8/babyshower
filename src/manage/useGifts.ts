@@ -17,14 +17,20 @@ export interface AdminOffer {
   price: number | null
 }
 
+/** Solo el id del invitado: el nombre se pide al revelarlo (fetchGuestName). */
+export interface Reservation {
+  guestId: string
+  quantity: number
+}
+
 export interface AdminGift {
   id: string
   name: string
   detail: string | null
   approxPrice: number | null
   photoPath: string | null
-  /** Solo el id: el nombre se pide al revelarlo (fetchGuestName). */
-  reservedBy: string | null
+  quantity: number
+  reservations: Reservation[]
   offers: AdminOffer[]
 }
 
@@ -32,6 +38,7 @@ export interface GiftInput {
   name: string
   detail: string | null
   approxPrice: number | null
+  quantity: number
   offers: AdminOffer[]
   /** Foto nueva ya reducida. null = queda la que había. */
   newPhoto: Blob | null
@@ -43,7 +50,8 @@ interface GiftRow {
   detail: string | null
   approx_price: number | null
   photo_path: string | null
-  reserved_by: string | null
+  quantity: number
+  gift_reservations: { guest_id: string; quantity: number; created_at: string }[]
   gift_offers: { url: string | null; price: number | null; stores: { name: string } }[]
 }
 
@@ -75,7 +83,9 @@ export function useGifts() {
     const [gifts, stores] = await Promise.all([
       supabase
         .from('gifts')
-        .select('id, name, detail, approx_price, photo_path, reserved_by, gift_offers(url, price, stores(name))')
+        .select(
+          'id, name, detail, approx_price, photo_path, quantity, gift_reservations(guest_id, quantity, created_at), gift_offers(url, price, stores(name))',
+        )
         .order('created_at')
         .order('id'),
       supabase.from('stores').select('id, name, whatsapp, address, maps_url').order('name'),
@@ -91,7 +101,10 @@ export function useGifts() {
         detail: row.detail,
         approxPrice: row.approx_price,
         photoPath: row.photo_path,
-        reservedBy: row.reserved_by,
+        quantity: row.quantity,
+        reservations: row.gift_reservations
+          .sort((a, b) => a.created_at.localeCompare(b.created_at))
+          .map((r) => ({ guestId: r.guest_id, quantity: r.quantity })),
         offers: row.gift_offers
           .map(({ url, price, stores: store }) => ({ store: store.name, url, price }))
           .sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) || a.store.localeCompare(b.store, 'es')),
@@ -121,6 +134,7 @@ export function useGifts() {
         p_approx_price: input.approxPrice,
         p_photo_path: path,
         p_offers: input.offers,
+        p_quantity: input.quantity,
       })
       if (path !== oldPath) await removePhoto(error ? path : oldPath)
       if (error) return false
@@ -142,15 +156,15 @@ export function useGifts() {
     [refresh],
   )
 
-  /** Libera solo la reserva que se estaba viendo, no una más nueva. */
+  /** Libera solo la reserva que se estaba viendo, no la de otra persona. */
   const releaseGift = useCallback(
-    async (gift: AdminGift): Promise<boolean> => {
-      if (!supabase || !gift.reservedBy) return false
+    async (gift: AdminGift, reservation: Reservation): Promise<boolean> => {
+      if (!supabase) return false
       const { error } = await supabase
-        .from('gifts')
-        .update({ reserved_by: null })
-        .eq('id', gift.id)
-        .eq('reserved_by', gift.reservedBy)
+        .from('gift_reservations')
+        .delete()
+        .eq('gift_id', gift.id)
+        .eq('guest_id', reservation.guestId)
       if (error) return false
       await refresh()
       return true
