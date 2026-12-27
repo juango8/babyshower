@@ -171,22 +171,27 @@ function link(className: string, href: string, iconName: string, text: string) {
   return a
 }
 
+/** Cada tienda es un puesto: el toldo lleva el nombre y el precio, y debajo van solo sus acciones. */
 function offerBlock(gift: Gift, offer: GiftOffer) {
-  const pair = el(
-    'div',
-    'accion-par',
-    offer.whatsapp
-      ? link('accion', `https://wa.me/${offer.whatsapp}?text=${encodeURIComponent(storeQuestion(gift.name))}`, 'chat', 'Dudas por WhatsApp')
-      : null,
-    offer.address && offer.mapsUrl ? link('accion', offer.mapsUrl, 'pin', 'Ver cómo llegar a la tienda') : null,
-  )
+  const buy = offer.url ? link('comprar', offer.url, 'cart', 'Comprar en la web') : null
+  buy?.setAttribute('aria-label', `Comprar en la web de ${offer.store}`)
+  const map = offer.address && offer.mapsUrl ? link('accion', offer.mapsUrl, 'pin', 'Cómo llegar') : null
+  map?.setAttribute('aria-label', `Cómo llegar a ${offer.store}`)
+  const chat = offer.whatsapp
+    ? link('accion', `https://wa.me/${offer.whatsapp}?text=${encodeURIComponent(storeQuestion(gift.name))}`, 'chat', 'Dudas por WhatsApp')
+    : null
+  chat?.setAttribute('aria-label', `Dudas por WhatsApp a ${offer.store}`)
   return el(
-    'div',
-    'oferta',
-    el('div', 'oferta-t', el('span', '', offer.store), el('span', '', offer.price === null ? '' : formatPrice(offer.price))),
-    el('p', '', offer.address ?? 'Solo online'),
-    offer.url ? link('accion', offer.url, 'cart', `Comprar en la web de ${offer.store}`) : null,
-    pair.childElementCount > 0 ? pair : null,
+    'section',
+    'puesto',
+    el('div', 'toldo', el('h4', '', offer.store), offer.price === null ? null : el('span', '', formatPrice(offer.price))),
+    el(
+      'div',
+      'puesto-cuerpo',
+      el('p', '', offer.address ?? 'Solo online'),
+      buy,
+      map || chat ? el('div', 'acciones', map, chat) : null,
+    ),
   )
 }
 

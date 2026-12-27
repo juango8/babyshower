@@ -67,15 +67,20 @@ h1{font-size:32px;font-weight:900;line-height:1.08;color:var(--salvia);letter-sp
 .franja{padding:11px 16px;border-radius:14px;background:var(--salvia-osc);color:#fff;font-weight:800;text-align:center;margin-bottom:18px}
 .franja.arena{background:var(--arena-cl);color:var(--cafe)}
 .hoja h3{font-size:17px;font-weight:800;margin-bottom:10px}
-.oferta{padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--arena-cl)}
-.oferta:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
-.oferta-t{display:flex;justify-content:space-between;gap:12px;font-weight:800}
-.oferta-t span:first-child{overflow-wrap:anywhere}
-.oferta-t span:last-child{flex:none}
-.oferta p{font-size:15px;overflow-wrap:anywhere}
-.accion{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:8px 13px;border-radius:14px;background:var(--salvia-cl);color:#4C5B43;font-weight:800;font-size:15px;text-decoration:none;margin-top:8px}
-.accion-par{display:flex;gap:8px}
-.accion-par .accion{flex:1 1 0;justify-content:flex-start;background:var(--crema);color:var(--cafe);line-height:1.15;font-size:14.5px}
+/* Cada tienda es un puesto con su toldo. El tono se alterna para distinguirlas de un vistazo. */
+.puesto{--tono:var(--salvia-cl);border-radius:18px;background:var(--crema);overflow:hidden}
+.puesto + .puesto{margin-top:16px}
+.puesto:nth-of-type(even){--tono:#E3D5BF}
+.toldo{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 16px 6px;background:var(--tono);font-size:18px;font-weight:800;line-height:1.25}
+.toldo::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);height:10px;background:radial-gradient(ellipse 50% 100% at 50% 0,var(--tono) 96%,transparent) 0 0/22px 10px round}
+.toldo h4{font-size:inherit;font-weight:900;overflow-wrap:anywhere}
+.toldo span{flex:none}
+.puesto-cuerpo{padding:19px 16px 14px}
+.puesto-cuerpo p{font-size:15px;overflow-wrap:anywhere}
+.comprar,.accion{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:800;font-size:15px}
+.comprar{justify-content:center;margin-top:10px;padding:8px 14px;border-radius:999px;background:var(--papel);color:#4C5B43;text-decoration:none;box-shadow:inset 0 0 0 2px var(--salvia-osc)}
+.acciones{display:flex;flex-wrap:wrap;gap:0 20px;margin:4px 0 -6px}
+.accion{color:var(--cafe);text-decoration:underline;text-underline-offset:4px}
 
 @media (min-width:640px){
   .lista{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -85,5 +90,4 @@ h1{font-size:32px;font-weight:900;line-height:1.08;color:var(--salvia);letter-sp
   .hoja{border-radius:28px}
 }
 @media (min-width:960px){.lista{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:350px){.accion-par{flex-direction:column;gap:0}}
 @media (prefers-reduced-motion:reduce){.fondo,.hoja{animation:none}}
