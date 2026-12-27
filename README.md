@@ -6,7 +6,7 @@ Lista de regalos con reserva. Mismo backend que `wedding-invitation`, sin servid
 | Página | Archivos | Qué hace |
 |---|---|---|
 | `/babyshower/?g=<token>` | `index.html`, `src/invitation/`, `src/lib/api.ts` | Invitación. Sin React ni supabase-js: solo llama a `get_guest`, `get_event_details`, `get_gifts` y `submit_rsvp`. |
-| `/babyshower/regalos.html?g=<token>` | `regalos.html`, `src/gifts/`, `src/lib/gifts.ts` | Regalos: el invitado reserva uno o cancela su reserva. Tampoco usa React ni supabase-js. |
+| `/babyshower/regalos.html?g=<token>` | `regalos.html`, `src/gifts/`, `src/lib/gifts.ts` | Regalos: el invitado reserva las unidades que quiera o cancela su reserva. Tampoco usa React ni supabase-js. |
 | `/babyshower/manage.html` (o `#/manage`) | `manage.html`, `src/manage/` | Panel con login de Google: invitados, CSV, mensajes de WhatsApp, regalos, tiendas, administradores. |
 
 ## Comandos
@@ -52,8 +52,9 @@ Se cargan en el panel, pestaña Regalos. Si no hay ninguno, la invitación no mu
 
 - `stores`, `gifts` y `gift_offers`: una tienda se guarda una vez y sirve para todos los regalos. Un regalo sin
   ofertas es una idea general, que se compra en cualquier tienda.
-- `reserve_gift` es un solo `update` condicional: si dos personas reservan a la vez, solo una lo consigue.
-  El invitado ve "Reservado", nunca quién reservó. En el panel el nombre está oculto hasta tocar el ojo.
+- Un regalo puede pedir varias unidades (`gifts.quantity`). Cada invitado reserva las que quiera y se guardan en
+  `gift_reservations`. `reserve_gift` bloquea el regalo mientras cuenta: aunque reserven a la vez, nunca se pasa de la cantidad.
+  El invitado ve "Faltan 3 de 4" o "Reservado", nunca quién reservó. En el panel el nombre está oculto hasta tocar el ojo.
 - Las fotos van reducidas al bucket `gifts`, con nombre aleatorio. El panel borra las que dejan de usarse.
 
 La función `read-product` (`supabase/functions/`) lee nombre, precio y foto desde el link de la tienda. Solo la puede
