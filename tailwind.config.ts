@@ -7,6 +7,10 @@ export default {
     extend: {
       colors: {
         rose: { blush: '#C9B49A', DEFAULT: '#6E7F63', dark: '#56664C' },
+        // Lista de regalos: verdes y arenas de la página de regalos.
+        sage: { light: '#DCE3D3', DEFAULT: '#5F7055', dark: '#4C5B43' },
+        sand: { light: '#F4EDE1', DEFAULT: '#E9DFCF', dark: '#836A4E' },
+        paper: '#FFFDF8',
         warm: { text: '#6B5444', muted: '#86705D', light: '#FBF6EC' },
       },
       fontFamily: {

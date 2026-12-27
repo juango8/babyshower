@@ -1,3 +1,4 @@
+import type { Gift } from '../types/gifts'
 import type { EventDetails, GuestInfo, GuestStatus } from '../types/rsvp'
 
 // La invitación usa fetch directo a los RPC: así no carga supabase-js en el celular del invitado.
@@ -48,12 +49,13 @@ export type EventLookup = { kind: 'found'; event: EventDetails } | { kind: 'inva
 
 export async function fetchEventDetails(token: string): Promise<EventLookup> {
   try {
-    const rows = await rpc<
-      { baby_name: string; street: string; area: string; map_point: string; wishlist_url: string }[]
-    >('get_event_details', { p_token: token })
+    const rows = await rpc<{ baby_name: string; street: string; area: string; map_point: string }[]>(
+      'get_event_details',
+      { p_token: token },
+    )
     if (rows.length === 0) return { kind: 'invalid' }
-    const { baby_name, street, area, map_point, wishlist_url } = rows[0]
-    return { kind: 'found', event: { babyName: baby_name, street, area, mapPoint: map_point, wishlistUrl: wishlist_url } }
+    const { baby_name, street, area, map_point } = rows[0]
+    return { kind: 'found', event: { babyName: baby_name, street, area, mapPoint: map_point } }
   } catch {
     return { kind: 'error' }
   }
@@ -71,5 +73,63 @@ export async function submitRsvp(token: string, attending: boolean, message: str
     return saved ? 'ok' : 'not_found'
   } catch {
     return 'error'
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Lista de regalos
+
+interface GiftRow {
+  id: string
+  name: string
+  detail: string | null
+  approx_price: number | null
+  photo_path: string | null
+  status: Gift['status']
+  offers: {
+    store: string
+    url: string | null
+    price: number | null
+    whatsapp: string | null
+    address: string | null
+    maps_url: string | null
+  }[]
+}
+
+export type GiftsLookup = { kind: 'found'; gifts: Gift[] } | { kind: 'invalid' } | { kind: 'error' }
+
+export async function fetchGifts(token: string): Promise<GiftsLookup> {
+  try {
+    const rows = await rpc<GiftRow[] | null>('get_gifts', { p_token: token })
+    if (rows === null) return { kind: 'invalid' }
+    const gifts = rows.map(({ approx_price, photo_path, offers, ...gift }) => ({
+      ...gift,
+      approxPrice: approx_price,
+      photoPath: photo_path,
+      offers: offers.map(({ maps_url, ...offer }) => ({ ...offer, mapsUrl: maps_url })),
+    }))
+    return { kind: 'found', gifts }
+  } catch {
+    return { kind: 'error' }
+  }
+}
+
+export type ReserveResult = 'ok' | 'taken' | 'not_found' | 'error'
+
+export async function reserveGift(token: string, giftId: string): Promise<ReserveResult> {
+  try {
+    return await rpc<Exclude<ReserveResult, 'error'>>('reserve_gift', { p_token: token, p_gift_id: giftId })
+  } catch {
+    return 'error'
+  }
+}
+
+/** false si no se pudo contactar al servidor. Si la reserva ya no existía, el resultado es el mismo: está libre. */
+export async function releaseGift(token: string, giftId: string): Promise<boolean> {
+  try {
+    await rpc<boolean>('release_gift', { p_token: token, p_gift_id: giftId })
+    return true
+  } catch {
+    return false
   }
 }

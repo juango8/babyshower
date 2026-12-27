@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { useAdminSession } from '../hooks/useAdminSession'
 import { AdminsCard } from './AdminsCard'
+import { GiftPanel } from './GiftPanel'
 import { GuestPanel } from './GuestPanel'
 
 function CenteredCard({ children }: { children: React.ReactNode }) {
@@ -88,13 +90,22 @@ function CheckFailed({ onRetry, onSignOut }: { onRetry: () => void; onSignOut: (
   )
 }
 
+const GIFTS_HASH = '#regalos'
+
 function AdminShell({ email, onSignOut }: { email: string; onSignOut: () => void }) {
+  // En la URL, para que al recargar se quede en la misma sección.
+  const [section, setSection] = useState<'guests' | 'gifts'>(location.hash === GIFTS_HASH ? 'gifts' : 'guests')
+  const open = (next: 'guests' | 'gifts') => {
+    history.replaceState(null, '', next === 'gifts' ? GIFTS_HASH : location.pathname)
+    setSection(next)
+  }
+
   return (
     <div className="min-h-screen bg-warm-light">
       <header className="bg-white border-b border-rose-blush/40 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-serif text-xl text-warm-text leading-tight">Gestión de invitados</p>
-          <p className="font-sans text-[11px] uppercase tracking-widest text-warm-muted">Baby shower · 23 · 01 · 2027</p>
+          <p className="font-serif text-xl text-warm-text leading-tight">Panel del baby shower</p>
+          <p className="font-sans text-[11px] uppercase tracking-widest text-warm-muted">23 · 01 · 2027</p>
         </div>
         <div className="flex items-center gap-4">
           <span className="font-sans text-xs text-warm-muted hidden sm:inline">{email}</span>
@@ -109,8 +120,34 @@ function AdminShell({ email, onSignOut }: { email: string; onSignOut: () => void
       </header>
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-        <GuestPanel />
-        <AdminsCard currentEmail={email} />
+        <nav className="flex gap-2" aria-label="Secciones">
+          {(
+            [
+              ['guests', 'Invitados'],
+              ['gifts', 'Regalos'],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              aria-current={section === key ? 'page' : undefined}
+              onClick={() => open(key)}
+              className={`!rounded-full border px-5 py-2 text-sm font-bold transition-colors ${
+                section === key ? 'border-sage bg-sage text-white' : 'border-rose-blush/60 bg-white text-warm-text hover:border-sage'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+        {section === 'gifts' ? (
+          <GiftPanel />
+        ) : (
+          <>
+            <GuestPanel />
+            <AdminsCard currentEmail={email} />
+          </>
+        )}
       </main>
     </div>
   )

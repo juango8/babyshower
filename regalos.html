@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regalos para el bebé · Juango y Mafer</title>
+<meta name="description" content="Elige un regalo y resérvalo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="icon" href="/img/bebe-chupon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/gifts/gifts.css">
+</head>
+<body>
+<!-- Iconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 4h2.6l2.3 11h10.4l2.2-8H6"/><circle cx="8.8" cy="19" r="1.4"/><circle cx="16.4" cy="19" r="1.4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5l1.3-3.8A8 8 0 1 1 8.4 19z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.5-5.5-4.5-6-2s3.5 2 6 2zm0 0c1.5-3.5 5.5-4.5 6-2s-3.5 2-6 2z"/></symbol>
+</svg>
+
+<div id="pagina">
+  <header class="cabecera">
+    <a class="enlace" id="volver" href="./">Volver a la invitación</a>
+    <div class="titulo">
+      <div>
+        <h1>Regalos para el bebé</h1>
+        <p id="intro">Elige uno y resérvalo.</p>
+      </div>
+      <img src="/img/saludando.webp" alt="">
+    </div>
+  </header>
+
+  <!-- Lo controla src/gifts/main.ts -->
+  <main>
+    <p id="cargando" class="aviso" role="status">Cargando los regalos…</p>
+    <div id="aviso" class="aviso" role="status" hidden>
+      <h2 id="aviso-titulo"></h2>
+      <p id="aviso-texto"></p>
+      <button type="button" class="btn borde" id="reintentar" hidden>Reintentar</button>
+    </div>
+    <ul id="lista" class="lista" hidden></ul>
+  </main>
+</div>
+
+<div id="fondo" class="fondo" hidden>
+  <div id="hoja" class="hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-nombre" tabindex="-1">
+    <div class="hoja-cerrar"><button type="button" class="enlace" id="cerrar">Cerrar</button></div>
+    <div class="hoja-cuerpo" id="hoja-cuerpo"></div>
+    <div class="hoja-pie" id="hoja-pie"></div>
+  </div>
+</div>
+<script type="module" src="/src/gifts/main.ts"></script>
+</body>
+</html>

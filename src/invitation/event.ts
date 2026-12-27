@@ -1,4 +1,4 @@
-import { fetchEventDetails } from '../lib/api'
+import { fetchEventDetails, fetchGifts } from '../lib/api'
 
 // Datos privados del evento. index.html trae la versión general; esto la completa si el token es válido.
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -14,7 +14,7 @@ export async function loadEvent(token: string) {
   const result = token ? await fetchEventDetails(token) : ({ kind: 'invalid' } as const)
   if (result.kind === 'invalid') return notice('Para ver la dirección exacta, abre el enlace que te enviamos.')
   if (result.kind === 'error') return notice('No pudimos cargar la dirección exacta.', true)
-  const { babyName, street, area, mapPoint, wishlistUrl } = result.event
+  const { babyName, street, area, mapPoint } = result.event
 
   const name = $('premio-nombre')
   name.replaceChildren(
@@ -41,7 +41,13 @@ export async function loadEvent(token: string) {
     cal.href = url.href
   }
 
-  $<HTMLAnchorElement>('wishlist').href = wishlistUrl
-  $('wishlist-tarjeta').hidden = false
   notice('')
+}
+
+/** La tarjeta de regalos solo aparece si hay alguno cargado. */
+export async function loadWishlist(token: string) {
+  const result = token ? await fetchGifts(token) : null
+  if (result?.kind !== 'found' || result.gifts.length === 0) return
+  $<HTMLAnchorElement>('wishlist').href = `regalos.html?g=${encodeURIComponent(token)}`
+  $('wishlist-tarjeta').hidden = false
 }

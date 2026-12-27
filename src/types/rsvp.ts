@@ -13,5 +13,4 @@ export interface EventDetails {
   street: string
   area: string
   mapPoint: string
-  wishlistUrl: string
 }

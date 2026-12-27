@@ -1,0 +1,5 @@
+# Solo para el Supabase local (`npx supabase start`) y para publicar funciones.
+project_id = "babyshower"
+
+[functions.read-product]
+verify_jwt = true

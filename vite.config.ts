@@ -5,7 +5,7 @@ export default defineConfig({
   base: '/babyshower/',
   plugins: [react()],
   build: {
-    // Dos páginas: la invitación (sin React, muy liviana) y el panel.
-    rollupOptions: { input: ['index.html', 'manage.html'] },
+    // Tres páginas: la invitación y los regalos (sin React, muy livianas) y el panel.
+    rollupOptions: { input: ['index.html', 'regalos.html', 'manage.html'] },
   },
 })
